@@ -148,7 +148,7 @@ android {
             keyPassword 'android'
         }
         release {
-            storeFile file('/Users/me/reams.keystore')
+            storeFile file('/Users/adam/reams.keystore')
             storePassword '$prengy5t0ff!'
             keyAlias 'reams'
             keyPassword '$prengy5t0ff!'
