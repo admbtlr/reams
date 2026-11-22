@@ -168,7 +168,8 @@ const AccountScreen: React.FC = () => {
       navigation.setOptions({
         headerStyle: {
           backgroundColor: hslString('rizzleBG'),
-          height: getStatusBarHeight(),
+          // Rounded — fractional header height crashes Hermes on iPad (see App.tsx)
+          height: Math.round(getStatusBarHeight()),
           shadowOffset: { height: 0, width: 0 }
         }
       })

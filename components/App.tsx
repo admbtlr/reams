@@ -59,9 +59,12 @@ export const headerOptions = {
   headerTitleStyle: {
     color: hslString('rizzleText'),
     fontFamily: 'IBMPlexSerif-Light',
-    fontSize: 24 * fontSizeMultiplier(),
+    // Rounded: on iPad fontSizeMultiplier() is fractional (e.g. 1.055), and
+    // Hermes throws "Loss of precision during arithmetic conversion" when a
+    // fractional header value is passed to the native integer-typed props
+    fontSize: Math.round(24 * fontSizeMultiplier()),
     fontWeight: 'light' as const,
-    lineHeight: 24 * fontSizeMultiplier(),
+    lineHeight: Math.round(24 * fontSizeMultiplier()),
   },
   headerBackTitleStyle: {
     color: hslString('rizzleText'),
