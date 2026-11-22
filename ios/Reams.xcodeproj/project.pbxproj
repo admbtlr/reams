@@ -59,6 +59,7 @@
 		CFB646D1784642DF8F4389CA /* NunitoSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 02909C9753AB4492B53EBBB7 /* NunitoSans-Bold.ttf */; };
 		D01292ED701A4D37850F6AC8 /* PTSerif-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6BFB83D1F571457FA2B83E4E /* PTSerif-Bold.ttf */; };
 		D63CA89CAA9841F9AE61B35B /* PTSerif-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D1C3CA4BA1E94C75BC4BDC49 /* PTSerif-BoldItalic.ttf */; };
+		D68697D192ED49799FC10205 /* webview in Resources */ = {isa = PBXBuildFile; fileRef = 518DD909BEA54FDB8F644EDF /* webview */; };
 		DA484D41F4CB4927A22845A9 /* IBMPlexMono-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6178E06FC1294CB4B6EF8D92 /* IBMPlexMono-Light.ttf */; };
 		DCF6F79E929E499B8CA7815E /* Reforma2018-Negra.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1038AA5909474223BE3C0CA1 /* Reforma2018-Negra.ttf */; };
 		DF243E4734EC4D598A0B0554 /* PTSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DB2DDC88465A4E8D91D10E26 /* PTSerif-Regular.ttf */; };
@@ -73,7 +74,6 @@
 		F1SCENE01D0307B40044C1D9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SCENE00D0307B40044C1D9 /* SceneDelegate.swift */; };
 		FA10FE7BC1644901A5B085D1 /* Reforma2018-Blanca.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3F667A8F58F446BFA2A78A0A /* Reforma2018-Blanca.ttf */; };
 		FA839D9B4B1A455796E7341F /* IBMPlexSansCond-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 83034852D2024D9BAA740696 /* IBMPlexSansCond-Bold.ttf */; };
-		D68697D192ED49799FC10205 = {isa = PBXBuildFile; fileRef = 518DD909BEA54FDB8F644EDF; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -96,6 +96,7 @@
 		33F69EE29B934F0D8B37A798 /* PlayfairDisplaySC-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 528880241785; includeInIndex = 0; lastKnownFileType = unknown; name = "PlayfairDisplaySC-BoldItalic.ttf"; path = "../assets/fonts/PlayfairDisplaySC-BoldItalic.ttf"; sourceTree = "<group>"; };
 		3F667A8F58F446BFA2A78A0A /* Reforma2018-Blanca.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 528880241785; includeInIndex = 0; lastKnownFileType = unknown; name = "Reforma2018-Blanca.ttf"; path = "../assets/fonts/Reforma2018-Blanca.ttf"; sourceTree = "<group>"; };
 		48C841AADD96426BBD7CC1BC /* NunitoSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 528880241785; includeInIndex = 0; lastKnownFileType = unknown; name = "NunitoSans-Regular.ttf"; path = "../assets/fonts/NunitoSans-Regular.ttf"; sourceTree = "<group>"; };
+		518DD909BEA54FDB8F644EDF /* webview */ = {isa = PBXFileReference; lastKnownFileType = folder; path = webview; sourceTree = "<group>"; };
 		51B2F8CB5BC249D5818AA13B /* LibreBaskerville-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 528880241785; includeInIndex = 0; lastKnownFileType = unknown; name = "LibreBaskerville-Bold.ttf"; path = "../assets/fonts/LibreBaskerville-Bold.ttf"; sourceTree = "<group>"; };
 		569144687DF348BFB37F4D5E /* Poppins-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 528880241785; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Italic.ttf"; path = "../assets/fonts/Poppins-Italic.ttf"; sourceTree = "<group>"; };
 		56D1C92392F7427CB26692E9 /* IBMPlexSansCond-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 528880241785; includeInIndex = 0; lastKnownFileType = unknown; name = "IBMPlexSansCond-BoldItalic.ttf"; path = "../assets/fonts/IBMPlexSansCond-BoldItalic.ttf"; sourceTree = "<group>"; };
@@ -149,7 +150,6 @@
 		F11748442D0722820044C1D9 /* Reams-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Reams-Bridging-Header.h"; path = "Reams/Reams-Bridging-Header.h"; sourceTree = "<group>"; };
 		F1SCENE00D0307B40044C1D9 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = Reams/SceneDelegate.swift; sourceTree = "<group>"; };
 		F291AF1243974E35950A6117 /* LibreBaskerville-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 528880241785; includeInIndex = 0; lastKnownFileType = unknown; name = "LibreBaskerville-Regular.ttf"; path = "../assets/fonts/LibreBaskerville-Regular.ttf"; sourceTree = "<group>"; };
-		518DD909BEA54FDB8F644EDF = {isa = PBXFileReference; lastKnownFileType = folder; name = webview; path = webview; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -624,7 +624,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Reams/Reams.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 200;
 				DEVELOPMENT_TEAM = LQ43Q9L9MY;
 				ENABLE_BITCODE = NO;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -645,7 +645,7 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.adam-butler.rizzle";
-				PRODUCT_NAME = "Reams";
+				PRODUCT_NAME = Reams;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_OBJC_BRIDGING_HEADER = "Reams/Reams-Bridging-Header.h";
@@ -663,7 +663,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Reams/Reams.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 200;
 				DEVELOPMENT_TEAM = LQ43Q9L9MY;
 				INFOPLIST_FILE = Reams/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -679,7 +679,7 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.adam-butler.rizzle";
-				PRODUCT_NAME = "Reams";
+				PRODUCT_NAME = Reams;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_OBJC_BRIDGING_HEADER = "Reams/Reams-Bridging-Header.h";
