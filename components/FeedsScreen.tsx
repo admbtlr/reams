@@ -1,4 +1,4 @@
-import { useSelector, useDispatch, shallowEqual } from 'react-redux'
+import { useSelector, useDispatch, useStore, shallowEqual } from 'react-redux'
 import { Action, ThunkDispatch } from '@reduxjs/toolkit'
 import isEqual from 'lodash.isequal'
 import { Feed } from '../store/feeds/types'
@@ -155,12 +155,19 @@ function FeedsScreen({ route }) {
     (state: RootState) => state.config.isOnboarding
   )
   const isLoggedIn = useSelector((state: RootState) => state.user.userId !== '')
+  const store = useStore<RootState>()
   useEffect(() => {
     if (!isLoggedIn) {
       console.log('User is not logged in')
-      setTimeout(() => {
-        navigation.navigate('Login')
+      // Re-check login state when the timer fires (magic-link login may
+      // have completed in the meantime), and clear the timer if login
+      // state changes before it fires
+      const timer = setTimeout(() => {
+        if (store.getState().user.userId === '') {
+          navigation.navigate('Login')
+        }
       }, 1000)
+      return () => clearTimeout(timer)
       // } else if (isOnboarding) {
       //   redirectToItems(true, true)
     } else if (isOnboarding) {

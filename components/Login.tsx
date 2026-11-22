@@ -59,7 +59,13 @@ const Login = ({
 
   useEffect(() => {
     if (isLoggedIn) {
-      navigation.popToTop()
+      // popToTop doesn't reliably dismiss a presentation:'modal' screen on
+      // native-stack — goBack pops the Login modal itself
+      if (navigation.canGoBack()) {
+        navigation.goBack()
+      } else {
+        navigation.popToTop()
+      }
     }
   }, [isLoggedIn, navigation])
 
@@ -86,7 +92,7 @@ const Login = ({
   }, [inputRef, focusCondition])
 
   async function sendMagicLink(email: string) {
-    const redirectURL = 'already://onboarding'
+    const redirectURL = 'reams://Main/login-callback/'
     if (email) {
       setIsSubmitting(true)
       let result: AuthOtpResponse | null = null
