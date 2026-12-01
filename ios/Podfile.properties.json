@@ -1,6 +1,6 @@
 {
   "expo.sqlite.enableFTS": "true",
-  "ios.deploymentTarget": "16.0",
+  "ios.deploymentTarget": "16.4",
   "expo.jsEngine": "hermes",
   "ios.forceStaticLinking": "[]",
   "EX_DEV_CLIENT_NETWORK_INSPECTOR": "true",

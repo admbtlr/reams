@@ -4,12 +4,19 @@
     "slug": "reams",
     "plugins": [
       "./plugins/withWebviewAssets",
-      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/ream@3x.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
       [
         "expo-build-properties",
         {
           "ios": {
-            "deploymentTarget": "16.0"
+            "deploymentTarget": "16.4"
           }
         }
       ],
@@ -98,20 +105,12 @@
       "expo-build-properties"
     ],
     "icon": "./assets/images/icon.png",
-    "splash": {
-      "image": "./assets/images/ream@3x.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "web": {
       "output": "single",
       "bundler": "metro",
       "favicon": "./assets/images/icon.png"
     },
     "extra": {
-      "router": {
-        "origin": false
-      },
       "eas": {
         "projectId": "d8797fd1-4cee-4f06-b61b-bc721210e857"
       }
