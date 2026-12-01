@@ -6,6 +6,14 @@
       "./plugins/withWebviewAssets",
       "expo-router",
       [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "16.0"
+          }
+        }
+      ],
+      [
         "expo-sqlite",
         {
           "enableFTS": true
@@ -84,9 +92,11 @@
             "./assets/fonts/Reforma2018-NegraItalica.ttf"
           ]
         }
-      ]
+      ],
+      "@sentry/react-native",
+      "expo-web-browser",
+      "expo-build-properties"
     ],
-    "jsEngine": "hermes",
     "icon": "./assets/images/icon.png",
     "splash": {
       "image": "./assets/images/ream@3x.png",
@@ -112,7 +122,6 @@
     "ios": {
       "appleTeamId": "LQ43Q9L9MY",
       "bundleIdentifier": "com.adam-butler.rizzle",
-      "deploymentTarget": "15.1",
       "supportsTablet": true,
       "icon": "./assets/images/icon.png",
       "infoPlist": {

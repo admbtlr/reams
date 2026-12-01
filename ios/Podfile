@@ -1,3 +1,5 @@
+# Set by expo-router. This enables Fabric-only features from react-native-screens
+ENV['RNS_GAMMA_ENABLED'] ||= '1'
 require File.join(File.dirname(`node --print "require.resolve('expo/package.json')"`), "scripts/autolinking")
 require File.join(File.dirname(`node --print "require.resolve('react-native/package.json')"`), "scripts/react_native_pods")
 
@@ -63,12 +65,12 @@ target 'Reams' do
       :ccache_enabled => ccache_enabled?(podfile_properties),
     )
 
-    # Force all pods to use minimum iOS 15.1 (required by RN 0.81 / Xcode 27+)
+    # Force all pods to use minimum iOS 16.0 (matches app deployment target)
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
         current_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
-        if current_target.nil? || current_target.to_f < 15.1
-          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        if current_target.nil? || current_target.to_f < 16.0
+          config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
         end
       end
     end

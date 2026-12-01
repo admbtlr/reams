@@ -36,19 +36,25 @@ const ReamsButton = (props) => {
   const [toggleState, setToggleState] = useState(initialToggleState || false)
   const toggleAnim = useSharedValue(initialToggleState ? 1 : 0)
 
+  // reanimated 4 animated style handles throw when spread or flattened, so keep
+  // them untouched in the style array for Animated.View and only read static entries
+  const styleList = Array.isArray(style) ? style : [style]
+  const isAnimatedStyle = (s) => s != null && typeof s === 'object' && 'viewDescriptors' in s
+  const staticStyle = Object.assign({}, ...styleList.filter(s => !isAnimatedStyle(s)))
+
   const getBackgroundColor = useCallback(() => {
     return backgroundColor || hslString('rizzleSaved')
   }, [backgroundColor])
 
   const getStyles = useCallback(() => {
     return {
-      width: style && style.width ? style.width : 50,
+      width: staticStyle.width || 50,
       height: 50,
       borderRadius: 25,
       justifyContent: 'center',
       flexDirection: 'column',
     }
-  }, [style])
+  }, [staticStyle])
 
   const handlePress = useCallback(() => {
     if (isToggle) {
@@ -121,18 +127,17 @@ const ReamsButton = (props) => {
   delete newProps.style
 
   return (
-    <Animated.View style={{
-      ...style,
-      flex: 0,
-      alignItems: 'center',
-      transform: [
-        ...(style.transform || []),
-      ]
-    }}>
+    <Animated.View style={[
+      style,
+      {
+        flex: 0,
+        alignItems: 'center',
+        ...(staticStyle.transform ? { transform: staticStyle.transform } : {}),
+      }
+    ]}>
       <View style={{
         width: text && text.length > 0 ? 'auto' :
-          style && style.width ?
-            style.width :
+          staticStyle.width ||
             60,
         height: 60,
         paddingTop: 5,
@@ -157,7 +162,7 @@ const ReamsButton = (props) => {
         >
           <View style={{
             ...getStyles(),
-            paddingHorizontal: style.paddingHorizontal || 0
+            paddingHorizontal: staticStyle.paddingHorizontal || 0
           }}
             {...newProps}
           >

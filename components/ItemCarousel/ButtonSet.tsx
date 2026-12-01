@@ -332,10 +332,10 @@ export default function ButtonSet({
           borderColor={borderColor}
           borderWidth={borderWidth}
           label='share'
-          style={{
-            ...shareButtonStyle,
-            paddingLeft: 0,
-          }}
+          style={[
+            shareButtonStyle,
+            { paddingLeft: 0 },
+          ]}
           onPress={showShareSheet}
         >
           {getRizzleButtonIcon('showShareSheetIcon', borderColor, backgroundColor, true, false)}
@@ -354,10 +354,10 @@ export default function ButtonSet({
         initialToggleState={item?.isSaved}
         isToggle={displayMode === ItemType.unread}
         label={displayMode === ItemType.saved ? 'delete' : 'save'}
-        style={{
-          ...saveButtonStyle,
-          paddingHorizontal: displayMode === ItemType.unread ? 0 : 7,
-        }}
+        style={[
+          saveButtonStyle,
+          { paddingHorizontal: displayMode === ItemType.unread ? 0 : 7 },
+        ]}
         onPress={() => setSaved(item, !item.isSaved)}
       >
         {displayMode === ItemType.saved && getRizzleButtonIcon('trash', borderColor, backgroundColor, true, false)}
@@ -381,10 +381,10 @@ export default function ButtonSet({
         borderColor={borderColor}
         borderWidth={borderWidth}
         label='browser'
-        style={{
-          ...browserButtonStyle,
-          paddingLeft: 0,
-        }}
+        style={[
+          browserButtonStyle,
+          { paddingLeft: 0 },
+        ]}
         onPress={launchBrowser}
       >
         {getRizzleButtonIcon('launchBrowserIcon', borderColor, backgroundColor, true, false)}
@@ -399,10 +399,10 @@ export default function ButtonSet({
           initialToggleState={item.showMercuryContent}
           isToggle={true}
           label='mercury'
-          style={{
-            ...mercuryButtonStyle,
-            paddingLeft: 0,
-          }}
+          style={[
+            mercuryButtonStyle,
+            { paddingLeft: 0 },
+          ]}
           onPress={toggleMercury}
         />
       )}

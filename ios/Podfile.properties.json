@@ -1,6 +1,8 @@
 {
-  "expo.jsEngine": "hermes",
-  "newArchEnabled": "true",
   "expo.sqlite.enableFTS": "true",
-  "ios.deploymentTarget": "15.1"
+  "ios.deploymentTarget": "16.0",
+  "expo.jsEngine": "hermes",
+  "ios.forceStaticLinking": "[]",
+  "EX_DEV_CLIENT_NETWORK_INSPECTOR": "true",
+  "apple.privacyManifestAggregationEnabled": "true"
 }

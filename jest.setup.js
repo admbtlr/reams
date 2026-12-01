@@ -137,6 +137,10 @@ jest.mock('@sentry/react-native', () => ({
 // include this line for mocking react-native-gesture-handler
 import 'react-native-gesture-handler/jestSetup'
 
+// mock react-native-worklets first — worklets 0.7+ eagerly initializes its
+// native module, which throws under Jest when loaded via reanimated's mock
+jest.mock('react-native-worklets', () => require('react-native-worklets/lib/module/mock'))
+
 // include this section and the NativeAnimatedHelper section for mocking react-native-reanimated
 jest.mock('react-native-reanimated', () => {
   const Reanimated = require('react-native-reanimated/mock')

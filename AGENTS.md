@@ -35,7 +35,7 @@ Copy `.env.example` to `.env`. Key variables:
 
 | Area | Technology |
 |------|------------|
-| Framework | React Native 0.79 + Expo 53 |
+| Framework | React Native 0.83 + Expo SDK 55 (New Architecture only) |
 | Language | TypeScript (`strict: true`, `allowJs: true`) — mix of `.ts`/`.tsx` and legacy `.js` |
 | Navigation | `@react-navigation` v7 (Stack + NativeStack + Drawer) |
 | State — global | Redux via RTK `configureStore` + `redux-persist` v5 |

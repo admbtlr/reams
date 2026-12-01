@@ -1,5 +1,5 @@
 diff --git a/node_modules/react-native-webview/src/WebView.android.tsx b/node_modules/react-native-webview/src/WebView.android.tsx
-index edf06fa..c69a950 100644
+index 6497a8b..9e1b9ca 100644
 --- a/node_modules/react-native-webview/src/WebView.android.tsx
 +++ b/node_modules/react-native-webview/src/WebView.android.tsx
 @@ -7,7 +7,7 @@ import React, {
@@ -11,7 +11,7 @@ index edf06fa..c69a950 100644
  
  import BatchedBridge from 'react-native/Libraries/BatchedBridge/BatchedBridge';
  import EventEmitter from 'react-native/Libraries/vendor/emitter/EventEmitter';
-@@ -179,6 +179,10 @@ const WebViewComponent = forwardRef<{}, AndroidWebViewProps>(
+@@ -182,6 +182,10 @@ const WebViewComponent = forwardRef<{}, AndroidWebViewProps>(
            Commands.clearCache(webViewRef.current, includeDiskFiles),
          clearHistory: () =>
            webViewRef.current && Commands.clearHistory(webViewRef.current),
