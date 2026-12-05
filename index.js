@@ -8,7 +8,6 @@ import { registerRootComponent } from 'expo'
 import Rizzle from './components/Rizzle'
 
 // AppRegistry.registerComponent('rizzle', () => Rizzle)
-// AppRegistry.registerComponent('RizzleShare', () => Share)
 
 // LogBox.ignoreLogs(['new NativeEventEmitter()'])
 registerRootComponent(Rizzle)

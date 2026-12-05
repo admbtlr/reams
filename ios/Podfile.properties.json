@@ -1,8 +1,11 @@
 {
-  "expo.sqlite.enableFTS": "true",
-  "ios.deploymentTarget": "16.4",
   "expo.jsEngine": "hermes",
-  "ios.forceStaticLinking": "[]",
   "EX_DEV_CLIENT_NETWORK_INSPECTOR": "true",
-  "apple.privacyManifestAggregationEnabled": "true"
+  "expo.inlineModules.watchedDirectories": "[]",
+  "expo.inlineModules.xcodeProjectTargets": "{\"mainTarget\":\"Reams\",\"targets\":[]}",
+  "ios.forceStaticLinking": "[]",
+  "apple.privacyManifestAggregationEnabled": "true",
+  "EXPO_USE_PRECOMPILED_MODULES": "true",
+  "expo.sqlite.enableFTS": "true",
+  "ios.deploymentTarget": "16.4"
 }
