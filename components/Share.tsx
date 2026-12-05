@@ -2,29 +2,29 @@ import type React from 'react'
 import { useEffect, useState } from 'react'
 import {
   Animated,
+  StyleSheet,
   Text,
   TouchableOpacity,
   View
 } from 'react-native'
-import * as Sentry from '@sentry/react-native'
-import SharedGroupPreferences from 'react-native-shared-group-preferences'
+import { useDispatch } from 'react-redux'
 import { decode } from 'html-entities'
-import { ShareMenuReactView } from 'react-native-share-menu'
-import CheckBox from '@react-native-community/checkbox'
 
 import AnimatedEllipsis from './AnimatedEllipsis'
 import XButton from './XButton'
 import { getRizzleButtonIcon } from '../utils/rizzle-button-icons'
 import log from '../utils/log'
-import { fontSizeMultiplier } from '../utils/dimensions'
+import { SAVE_EXTERNAL_URL, SET_DISPLAY_MODE, ItemType } from '../store/items/types'
+import { ADD_FEED } from '../store/feeds/types'
+import { ADD_MESSAGE } from '../store/ui/types'
+import { startDownloads } from '../store/config/types'
 
-const { ui, darkMode } = require('../utils/colors.json')
+const { ui } = require('../utils/colors.json')
 
 const hslString = (label: string): string => {
   return ui[label]
 }
 
-const EXPO_PUBLIC_SENTRY_DSN = process.env.EXPO_PUBLIC_SENTRY_DSN
 const EXPO_PUBLIC_API_URL = process.env.EXPO_PUBLIC_API_URL
 
 interface Feed {
@@ -33,24 +33,19 @@ interface Feed {
   description: string
 }
 
-const Share: React.FC = () => {
-  const group = 'group.com.adam-butler.rizzle'
+interface Props {
+  url: string
+  onClose: () => void
+}
 
-  const [isOpen, setIsOpen] = useState(false)
-  const [isOpenApp, setIsOpenApp] = useState(true)
-  const [type, setType] = useState('')
-  const [url, setUrl] = useState('')
+const Share: React.FC<Props> = ({ url, onClose }) => {
+  const dispatch = useDispatch()
+
   const [domain, setDomain] = useState('')
   const [rssUrls, setRssUrls] = useState<Feed[]>([])
   const [searchingForRss, setSearchingForRss] = useState(false)
   const [retrievingRss, setRetrievingRss] = useState(false)
   const [title, setTitle] = useState('')
-
-  useEffect(() => {
-    Sentry.init({
-      dsn: EXPO_PUBLIC_SENTRY_DSN
-    })
-  }, [])
 
   const dedupeFeeds = (feeds: Feed[]): Feed[] => {
     const hashTable: { [key: string]: boolean } = {}
@@ -98,77 +93,59 @@ const Share: React.FC = () => {
   }
 
   useEffect(() => {
-    const getSharedData = async () => {
-      try {
-        const data = await ShareMenuReactView.data()
-        console.log(data)
-        const url = data.data[0].data
-        console.log(url)
-        const matches = /http[s]*:\/\/([a-zA-Z0-9\.]*)/.exec(url)
-        const domain = matches !== null ? matches[1] : undefined
-        if (!domain) return
-        console.log(domain)
-        setUrl(url)
-        setDomain(domain)
-        setSearchingForRss(true)
-        getPageTitle(url)
-        searchForRSS(url)
-      } catch (e) {
-        console.log('errrr', e)
-      }
-    }
-    getSharedData()
-  }, [])
-
-  const onClose = () => {
-    if (isOpenApp) {
-      ShareMenuReactView.openApp()
-    } else {
-      ShareMenuReactView.dismissExtension()
-    }
-  }
-
-  const closing = () => setIsOpen(false)
-
-  const addFeed = async (feed: Feed) => {
     try {
-      await SharedGroupPreferences.setItem('feed', feed.url, group)
-    } catch (error) {
-      log('addFeed', error)
+      const matches = /http[s]*:\/\/([a-zA-Z0-9\.]*)/.exec(url)
+      const domain = matches !== null ? matches[1] : undefined
+      if (!domain) return
+      setDomain(domain)
+      setSearchingForRss(true)
+      getPageTitle(url)
+      searchForRSS(url)
+    } catch (e) {
+      log('share intent', e)
     }
+  }, [url])
+
+  const addFeed = (feed: Feed) => {
+    dispatch({
+      type: ADD_FEED,
+      feed
+    })
+    dispatch({
+      type: ADD_MESSAGE,
+      message: {
+        messageString: 'Added feed: ' + (feed.title ?? feed.url),
+        isSelfDestruct: true
+      }
+    })
+    dispatch(startDownloads())
     onClose()
   }
 
-  const savePage = async () => {
+  const savePage = () => {
     const page = {
       url,
       title
     }
-    console.log(page)
-    let pages: { url: string, title: string }[] = []
-    try {
-      const raw = await SharedGroupPreferences.getItem('page', group)
-      pages = raw && raw !== 'null' ? JSON.parse(raw) : []
-    } catch (error) {
-      if (error !== 1) {
-        log('savePage', error)
+    dispatch({
+      type: SAVE_EXTERNAL_URL,
+      url: page.url,
+      title: page.title
+    })
+    dispatch({
+      type: SET_DISPLAY_MODE,
+      displayMode: ItemType.saved
+    })
+    dispatch({
+      type: ADD_MESSAGE,
+      message: {
+        messageString: 'Saved page: ' + (page.title ?? page.url),
+        isSelfDestruct: true
       }
-    }
-    pages.push(page)
-    try {
-      await SharedGroupPreferences.setItem('page', JSON.stringify(pages), group)
-    } catch (error) {
-      log('savePage', error)
-    }
+    })
     onClose()
   }
 
-  const textStyle = {
-    color: hslString('rizzleText'),
-    fontFamily: 'IBMPlexMono',
-    fontSize: 18,
-    textAlign: 'center' as const
-  }
   const helpText = {
     color: hslString('rizzleText'),
     fontFamily: 'IBMPlexSans-Light',
@@ -180,66 +157,38 @@ const Share: React.FC = () => {
 
   const margin = 24
 
-  const saveIcon = <View style={{
-    top: -12,
-    left: -12
-  }}>
-    {getRizzleButtonIcon('saveButtonIconOff', hslString('rizzleText'), hslString('rizzleBG'))}
-  </View>
-
   return (
     <View style={{
-      backgroundColor: hslString('rizzleBG'),
+      ...StyleSheet.absoluteFill,
+      justifyContent: 'center',
       alignItems: 'center',
-      justifyContent: 'flex-start',
-      flex: 1
+      backgroundColor: 'rgba(0, 0, 0, 0.4)',
+      zIndex: 100,
+      elevation: 100
     }}>
       <View style={{
+        backgroundColor: hslString('rizzleBG'),
+        borderRadius: 16,
         padding: margin,
-        paddingTop: margin * 2,
-        paddingBottom: margin * 4,
-        minWidth: '100%',
-        flex: 0
+        paddingTop: margin * 1.5,
+        width: '88%',
+        maxWidth: 420,
+        alignItems: 'center'
       }}>
+        <XButton
+          onPress={() => {
+            onClose()
+          }}
+          style={{
+            position: 'absolute',
+            right: 8,
+            top: 8,
+            zIndex: 10
+          }}
+        />
         <View style={{
-          flex: 0,
-          justifyContent: 'space-between'
-        }}>
-          <XButton
-            onPress={() => {
-              setIsOpen(false)
-              console.log('Closing')
-              onClose()
-            }}
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: -16,
-              zIndex: 10
-            }}
-          />
-          <Text style={{
-            fontFamily: 'PTSerif-Bold',
-            fontSize: 32,
-            lineHeight: 36,
-            marginBottom: 6,
-            paddingTop: 18,
-            textAlign: 'center',
-            color: hslString('rizzleText')
-          }}>Reams</Text>
-          <View style={{
-            height: 1,
-            backgroundColor: hslString('rizzleText'),
-            opacity: 0.2,
-            marginBottom: margin
-          }} />
-        </View>
-        <View style={{
-          flex: 0,
-          marginVertical: margin,
-          height: 120 * fontSizeMultiplier(),
-          justifyContent: 'center',
-          alignItems: 'center'
+          alignItems: 'center',
+          marginTop: margin
         }}>
           {getRizzleButtonIcon('rss', hslString('rizzleText'))}
           <Text
@@ -252,41 +201,33 @@ const Share: React.FC = () => {
             to your feed</Text>
           {(!searchingForRss && !retrievingRss &&
             (!rssUrls || rssUrls.length === 0)) &&
-            <View style={{
-              flex: 0
-            }}>
-              <Text
-                style={{
-                  ...helpText,
-                  alignSelf: 'center'
-                }}>Not available</Text>
-            </View>
+            <Text
+              style={{
+                ...helpText,
+                alignSelf: 'center'
+              }}>Not available</Text>
           }
           {!!rssUrls && rssUrls.length > 0 &&
             <TextButton label='Add to Feed' onPress={() => addFeed(rssUrls[0])} />
           }
           {(searchingForRss || retrievingRss) &&
-            <View style={{
-              flex: 0
-            }}>
-              <Animated.Text
-                style={{
-                  ...helpText,
-                  alignSelf: 'center'
-                }}>{searchingForRss
-                  ? 'Searching for feeds' :
-                  'Getting feed details'}<AnimatedEllipsis style={{
-                    color: hslString('rizzleText'),
-                    fontSize: 16
-                  }} />
-              </Animated.Text>
-            </View>
+            <Animated.Text
+              style={{
+                ...helpText,
+                alignSelf: 'center'
+              }}>{searchingForRss
+                ? 'Searching for feeds' :
+                'Getting feed details'}<AnimatedEllipsis style={{
+                  color: hslString('rizzleText'),
+                  fontSize: 16
+                }} />
+            </Animated.Text>
           }
         </View>
         <View style={{
-          flex: 0,
           flexDirection: 'row',
           alignItems: 'center',
+          alignSelf: 'stretch',
           marginVertical: margin
         }}>
           <View style={{
@@ -297,9 +238,8 @@ const Share: React.FC = () => {
             flex: 1
           }} />
           <Text style={{
-            // ...helpText,
             fontFamily: 'IBMPlexSerif-Italic',
-            marginBottom: 0
+            color: hslString('rizzleText')
           }}>or</Text>
           <View style={{
             height: 1,
@@ -310,9 +250,7 @@ const Share: React.FC = () => {
           }} />
         </View>
         <View style={{
-          flex: 0,
-          paddingVertical: margin,
-          alignItems: 'center',
+          alignItems: 'center'
         }}>
           {getRizzleButtonIcon('saved', hslString('rizzleText'))}
           <Text
@@ -325,25 +263,6 @@ const Share: React.FC = () => {
             } to your library</Text>
           <TextButton onPress={savePage} label='Save to Library' />
         </View>
-      </View>
-      <View style={{
-        flexDirection: 'row',
-        justifyContent: 'flex-start',
-        alignItems: 'flex-start'
-      }}>
-        <CheckBox
-          disabled={false}
-          value={isOpenApp}
-          onCheckColor={hslString('rizzleText')}
-          onFillColor='white'
-          onTintColor={hslString('rizzleText')}
-          onValueChange={(newValue) => setIsOpenApp(newValue)}
-        />
-        <Text style={{
-          ...helpText,
-          marginLeft: 10,
-          marginTop: 2
-        }}>Open in Reams</Text>
       </View>
     </View>
   )

@@ -19,10 +19,8 @@ export default function log(functionName, err, info) {
   if (error && error.stack) {
     console.error(error.stack)
   }
-  if (Platform.OS === 'web' && Sentry.Browser) {
-    Sentry.Browser.captureMessage(output)
-    if (error) Sentry.Browser.captureException(error)
-  } else if (!__DEV__) {
+  // @sentry/react-native v8 handles web internally (no more Sentry.Browser namespace)
+  if (Platform.OS === 'web' || !__DEV__) {
     Sentry.captureMessage(output)
     if (error) Sentry.captureException(error)
   }

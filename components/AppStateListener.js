@@ -1,8 +1,6 @@
 import React, { useEffect } from 'react'
 import { AppState, Platform } from 'react-native'
 import Clipboard from '@react-native-clipboard/clipboard'
-import SharedGroupPreferences from 'react-native-shared-group-preferences'
-import { parseString } from 'react-native-xml2js'
 
 import log from '../utils/log'
 import DarkModeListener from './DarkModeListener'
@@ -13,18 +11,13 @@ export const MINIMUM_UPDATE_INTERVAL = 600000 // 10 minutes
 class AppStateListener extends React.Component {
   static contextType = ModalContext
 
-  group = 'group.com.adam-butler.rizzle'
-
   constructor(props) {
     super(props)
     this.props = props
 
     this.checkClipboard = this.checkClipboard.bind(this)
-    this.checkPageBucket = this.checkPageBucket.bind(this)
-    this.checkFeedBucket = this.checkFeedBucket.bind(this)
     this.handleAppStateChange = this.handleAppStateChange.bind(this)
     this.showSavePageModal = this.showSavePageModal.bind(this)
-    this.showSaveFeedModal = this.showSaveFeedModal.bind(this)
 
     AppState.addEventListener('change', this.handleAppStateChange)
 
@@ -33,8 +26,6 @@ class AppStateListener extends React.Component {
 
   async checkBuckets() {
     await this.checkClipboard()
-    await this.checkPageBucket()
-    await this.checkFeedBucket()
     // see Rizzle component
   }
 
@@ -102,136 +93,6 @@ class AppStateListener extends React.Component {
     }
   }
 
-  async checkPageBucket() {
-    if (Platform.OS === 'web' || Platform.OS === 'android') return
-    try {
-      const value = await SharedGroupPreferences.getItem('page', this.group)
-      // console.log('CHECKING PAGE BUCKET: ' + value)
-      if (value !== null && value !== 'null') {
-        await SharedGroupPreferences.setItem('page', null, this.group)
-        const parsed = JSON.parse(value)
-        const pages = typeof parsed === 'object' ? parsed : [parsed]
-        if (pages) {
-          const that = this
-          const savedItems = this.props.savedItems
-          pages.forEach((page) => {
-            if (savedItems.find((item) => item.url === page.url)) {
-              that.showAlreadySavedModal(page.url)
-            } else {
-              that.savePage(page)
-            }
-          })
-        }
-      }
-    } catch (err) {
-      // '1' just means that there is nothing in the bucket
-      if (err !== 1) {
-        log('checkPageBucket', err)
-      }
-    }
-  }
-
-  showAlreadySavedModal(page) {
-    const { openModal } = this.context
-    openModal({
-      isError: true,
-      modalText: [
-        {
-          text: 'Error Saving Article',
-          style: ['title'],
-        },
-        {
-          text: 'You’ve already saved this article:',
-          style: ['text'],
-        },
-        {
-          text: page.title || page.url || 'Unknown Article',
-          style: ['text'],
-        },
-        {
-          text: 'Saving it again is liable to make everything explode, so let’s just not do it, OK?',
-          style: ['text'],
-        },
-      ],
-      modalHideCancel: true,
-      modalShow: true,
-      modalOnOk: () => {},
-    })
-  }
-
-  async checkFeedBucket() {
-    if (Platform.OS === 'web' || Platform.OS === 'android') return
-    try {
-      const value = await SharedGroupPreferences.getItem('feed', this.group)
-      if (value !== null && value !== 'null') {
-        // idk either
-        const url = value
-        const that = this
-        await SharedGroupPreferences.setItem('feed', null, this.group)
-        // console.log(`Got a feed to subscribe to: ${url}`)
-        // TODO check that value is a feed url
-        // TODO check that feed is not already subscribed!
-        // right now it will just get ignored if it's already subscribed
-        // but it might be nice to say that in the message
-        fetch(url)
-          .then((response) => {
-            if (!response.ok) {
-              throw Error(response.statusText)
-            }
-            return response
-          })
-          .then((response) => {
-            return response.text()
-          })
-          .then((xml) => {
-            parseString(xml, (error, result) => {
-              if (error) {
-                throw error
-              }
-              let title, description
-              if (result.rss) {
-                title =
-                  typeof result.rss.channel[0].title[0] === 'string'
-                    ? result.rss.channel[0].title[0]
-                    : result.rss.channel[0].title[0]._
-                description = result.rss.channel[0].description
-                  ? typeof result.rss.channel[0].description[0] === 'string'
-                    ? result.rss.channel[0].description[0]
-                    : result.rss.channel[0].description[0]._
-                  : ''
-              } else if (result.feed) {
-                // atom
-                title =
-                  typeof result.feed.title[0] === 'string'
-                    ? result.feed.title[0]
-                    : result.feed.title[0]._
-                description =
-                  (result.feed.subtitle
-                    ? typeof result.feed.subtitle[0] === 'string'
-                      ? result.feed.subtitle[0]
-                      : result.feed.subtitle[0]._
-                    : '') || ''
-              }
-              this.showSaveFeedModal(
-                url,
-                title.trim(),
-                description.trim(),
-                that
-              )
-            })
-          })
-          .catch((err) => {
-            log('checkFeedBucket', err)
-          })
-      }
-    } catch (err) {
-      // '1' just means that there is nothing in the bucket
-      if (err !== 1) {
-        log('checkFeedBucket', err)
-      }
-    }
-  }
-
   savePage(page) {
     // console.log(`Saving page: ${page.url}`)
     this.props.saveURL(page.url, page.title)
@@ -275,36 +136,6 @@ class AppStateListener extends React.Component {
       modalHideCancel: false,
       modalShow: true,
       modalOnOk: onOk.bind(this),
-    })
-  }
-
-  showSaveFeedModal(url, title, description, scope) {
-    const { openModal } = this.context
-    openModal({
-      modalText: [
-        {
-          text: 'Add this feed?',
-          style: ['title'],
-        },
-        {
-          text: title,
-          style: ['em'],
-        },
-        {
-          text: description,
-          style: ['em', 'smaller'],
-        },
-      ],
-      modalHideCancel: false,
-      modalShow: true,
-      modalOnOk: () => {
-        scope.props.addFeed({
-          url,
-          title,
-          description,
-        })
-        scope.props.fetchData()
-      },
     })
   }
 

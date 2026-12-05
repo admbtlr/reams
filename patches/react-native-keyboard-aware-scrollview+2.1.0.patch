@@ -1,0 +1,47 @@
+diff --git a/node_modules/react-native-keyboard-aware-scrollview/src/KeyboardAwareBase.js b/node_modules/react-native-keyboard-aware-scrollview/src/KeyboardAwareBase.js
+index fb1c58a..a4d4b1c 100644
+--- a/node_modules/react-native-keyboard-aware-scrollview/src/KeyboardAwareBase.js
++++ b/node_modules/react-native-keyboard-aware-scrollview/src/KeyboardAwareBase.js
+@@ -56,16 +56,12 @@ export default class KeyboardAwareBase extends Component {
+   }
+ 
+   _updateKeyboardAwareViewContentSize() {
+-    if(ScrollViewManager && ScrollViewManager.getContentSize) {
+-      ScrollViewManager.getContentSize(ReactNative.findNodeHandle(this._keyboardAwareView), (res)=> {
+-        if(this._keyboardAwareView) {
+-          this._keyboardAwareView.contentSize = res;
+-          if(this.state.scrollBottomOnNextSizeChange) {
+-            this.scrollToBottom();
+-            this.state.scrollBottomOnNextSizeChange = false;
+-          }
+-        }
+-      })
++    // RN 0.83 (new arch): the native ScrollViewManager.getContentSize command
++    // crashes with "Cannot find RCTScrollView with tag #N". contentSize is
++    // tracked via onContentSizeChange in KeyboardAwareScrollView instead.
++    if(this._keyboardAwareView && this.state.scrollBottomOnNextSizeChange) {
++      this.scrollToBottom();
++      this.state.scrollBottomOnNextSizeChange = false;
+     }
+   }
+ 
+diff --git a/node_modules/react-native-keyboard-aware-scrollview/src/KeyboardAwareScrollView.js b/node_modules/react-native-keyboard-aware-scrollview/src/KeyboardAwareScrollView.js
+index a5afcf9..c66f486 100644
+--- a/node_modules/react-native-keyboard-aware-scrollview/src/KeyboardAwareScrollView.js
++++ b/node_modules/react-native-keyboard-aware-scrollview/src/KeyboardAwareScrollView.js
+@@ -25,7 +25,14 @@ export default class KeyboardAwareScrollView extends KeyboardAwareBase {
+             this.props.onScroll(event);
+           }
+         }}
+-        onContentSizeChange={() => {
++        onContentSizeChange={(event) => {
++          // track contentSize from the event — the native getContentSize
++          // command is broken on RN 0.83 (see KeyboardAwareBase.js).
++          // Fabric delivers the payload without a nativeEvent wrapper.
++          if (this._keyboardAwareView) {
++            const nativeEvent = event.nativeEvent || event;
++            this._keyboardAwareView.contentSize = nativeEvent.contentSize;
++          }
+           this._updateKeyboardAwareViewContentSize();
+         }}
+         scrollEventThrottle={200}

@@ -4,7 +4,25 @@
     "slug": "reams",
     "plugins": [
       "./plugins/withWebviewAssets",
-      "expo-router",
+      "./plugins/withMinDeploymentTarget",
+      "./plugins/withSceneDelegate",
+      "./plugins/withRNTextSizePod",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/ream@3x.png",
+          "imageWidth": 256,
+          "backgroundColor": "#338f99"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "16.4"
+          }
+        }
+      ],
       [
         "expo-sqlite",
         {
@@ -84,24 +102,30 @@
             "./assets/fonts/Reforma2018-NegraItalica.ttf"
           ]
         }
-      ]
+      ],
+      "@sentry/react-native",
+      "expo-web-browser",
+      "expo-build-properties",
+      [
+        "expo-share-intent",
+        {
+          "iosActivationRules": {
+            "NSExtensionActivationSupportsWebURLWithMaxCount": 1,
+            "NSExtensionActivationSupportsWebPageWithMaxCount": 1
+          },
+          "androidIntentFilters": [
+            "text/plain"
+          ]
+        }
+      ],
     ],
-    "jsEngine": "hermes",
     "icon": "./assets/images/icon.png",
-    "splash": {
-      "image": "./assets/images/ream@3x.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "web": {
       "output": "single",
       "bundler": "metro",
       "favicon": "./assets/images/icon.png"
     },
     "extra": {
-      "router": {
-        "origin": false
-      },
       "eas": {
         "projectId": "d8797fd1-4cee-4f06-b61b-bc721210e857"
       }
@@ -112,7 +136,6 @@
     "ios": {
       "appleTeamId": "LQ43Q9L9MY",
       "bundleIdentifier": "com.adam-butler.rizzle",
-      "deploymentTarget": "15.1",
       "supportsTablet": true,
       "icon": "./assets/images/icon.png",
       "infoPlist": {

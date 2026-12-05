@@ -1,0 +1,1797 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  --font-size: calc(var(--device-width) * 0.07px);
+  font-size: var(--font-size);
+}
+html.tablet {
+  --font-size: calc(var(--device-width) * 0.04px);
+}
+html.font-size-1 {
+  --font-size: calc(var(--device-width) * 0.05px);
+}
+html.font-size-1.tablet {
+  --font-size: calc(var(--device-width) * 0.03px);
+}
+html.font-size-2 {
+  --font-size: calc(var(--device-width) * 0.06px);
+}
+html.font-size-2.tablet {
+  --font-size: calc(var(--device-width) * 0.035px);
+}
+html.font-size-3 {
+  --font-size: calc(var(--device-width) * 0.07px);
+}
+html.font-size-3.tablet {
+  --font-size: calc(var(--device-width) * 0.04px);
+}
+html.font-size-4 {
+  --font-size: calc(var(--device-width) * 0.08px);
+}
+html.font-size-4.tablet {
+  --font-size: calc(var(--device-width) * 0.045px);
+}
+html.font-size-5 {
+  --font-size: calc(var(--device-width) * 0.09px);
+}
+html.font-size-5.tablet {
+  --font-size: calc(var(--device-width) * 0.05px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+  width: 100vw;
+  background-color: hsl(60, 17%, 96%);
+  transition: background-color, color 0.2s;
+}
+body, body a, body a:active, body a:visited {
+  color: hsl(0, 0%, 20%);
+}
+.dark-background body {
+  background-color: hsl(240, 0%, 0%);
+}
+.dark-background body, .dark-background body a, .dark-background body a:active, .dark-background body a:visited {
+  color: hsl(0, 0%, 80%);
+}
+
+.item {
+  height: 100vh;
+}
+
+.itemArticle {
+  padding: 0;
+  margin: 0;
+}
+
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.scroll-fade.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+.cover, .body {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.itemArticle, .itemArticle table {
+  font-size: 0.625rem !important;
+  line-height: 1rem !important;
+  margin: 0;
+}
+.itemArticle h1, .itemArticle h2, .itemArticle h3, .itemArticle h4, .itemArticle h5, .itemArticle table h1, .itemArticle table h2, .itemArticle table h3, .itemArticle table h4, .itemArticle table h5 {
+  padding: 0;
+  line-height: 1em;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+.itemArticle.bodyFontSans1, .itemArticle.bodyFontSans1 table, .itemArticle table.bodyFontSans1, .itemArticle table.bodyFontSans1 table {
+  font-size: 0.625rem !important;
+  line-height: 1rem !important;
+}
+.itemArticle.bodyFontSerif1, .itemArticle.bodyFontSerif1 table, .itemArticle table.bodyFontSerif1, .itemArticle table.bodyFontSerif1 table {
+  font-size: 0.5555555556rem !important;
+  line-height: 1rem !important;
+}
+.android .itemArticle.bodyFontSerif2, .android .itemArticle.bodyFontSerif2 table, .android .itemArticle table.bodyFontSerif2, .android .itemArticle table.bodyFontSerif2 table {
+  font-size: 0.5555555556rem !important;
+  line-height: 1rem !important;
+}
+.web .itemArticle.bodyFontSerif2, .web .itemArticle.bodyFontSerif2 table, .web .itemArticle table.bodyFontSerif2, .web .itemArticle table.bodyFontSerif2 table {
+  font-size: 0.5555555556rem !important;
+  line-height: 1rem !important;
+}
+.android .itemArticle.bodyFontSerif2, .android .itemArticle.bodyFontSerif2 table, .android .itemArticle table.bodyFontSerif2, .android .itemArticle table.bodyFontSerif2 table {
+  font-size: 0.5555555556rem !important;
+  line-height: 1rem !important;
+}
+.itemArticle.bodyFontSans3, .itemArticle.bodyFontSans3 table, .itemArticle table.bodyFontSans3, .itemArticle table.bodyFontSans3 table {
+  font-size: 0.5882352941rem !important;
+  line-height: 1rem !important;
+}
+.itemArticle.bodyFontSerif3, .itemArticle.bodyFontSerif3 table, .itemArticle table.bodyFontSerif3, .itemArticle table.bodyFontSerif3 table {
+  font-size: 0.5882352941rem !important;
+  line-height: 1rem !important;
+}
+.itemArticle.bodyFontSans4, .itemArticle.bodyFontSans4 table, .itemArticle table.bodyFontSans4, .itemArticle table.bodyFontSans4 table {
+  font-size: 0.5882352941rem !important;
+  line-height: 1rem !important;
+}
+.itemArticle.bodyFontSerif4, .itemArticle.bodyFontSerif4 table, .itemArticle table.bodyFontSerif4, .itemArticle table.bodyFontSerif4 table {
+  font-size: 0.6060606061rem !important;
+  line-height: 1rem !important;
+}
+.itemArticle h1, .itemArticle h2, .itemArticle h3, .itemArticle table h1, .itemArticle table h2, .itemArticle table h3 {
+  color: var(--feed-color);
+}
+.itemArticle h1 a, .itemArticle h2 a, .itemArticle h3 a, .itemArticle table h1 a, .itemArticle table h2 a, .itemArticle table h3 a {
+  color: var(--feed-color) !important;
+}
+.itemArticle h1, .itemArticle h2, .itemArticle table h1, .itemArticle table h2 {
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+  margin: 3rem 0 0.5rem;
+}
+.itemArticle h2, .itemArticle table h2 {
+  font-size: 1rem;
+}
+.itemArticle h2, .itemArticle h4, .itemArticle table h2, .itemArticle table h4 {
+  font-weight: normal;
+}
+.itemArticle h3, .itemArticle h4, .itemArticle table h3, .itemArticle table h4 {
+  font-size: 1rem;
+  line-height: 1.33rem;
+  margin: 2rem 0 0.2rem;
+}
+.itemArticle h4, .itemArticle table h4 {
+  font-size: 0.75rem;
+}
+.itemArticle h5, .itemArticle h6, .itemArticle table h5, .itemArticle table h6 {
+  font-size: 0.5882352941rem;
+  line-height: 1rem;
+  margin: 1rem 0 0;
+}
+
+.cover-image.cover-image-inline {
+  width: 100vw;
+  height: auto;
+}
+
+.itemArticle {
+  position: relative;
+  z-index: 10;
+  padding: 2rem 4vw 3rem;
+  width: 100vw;
+  max-width: 24rem;
+  margin: 0 auto;
+  font-family: "Cochin", serif;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-text-size-adjust: none;
+  /* gambling that it's a video */
+}
+.itemArticle .header {
+  margin-bottom: 10vw;
+}
+.itemArticle .header h1 {
+  font-size: 20vw;
+  line-height: 1;
+}
+.itemArticle .header h1, .itemArticle .header h2, .itemArticle .header h3, .itemArticle .header h4, .itemArticle .header p {
+  margin-top: 5vw;
+  margin-bottom: 5vw;
+}
+.itemArticle p, .itemArticle center {
+  margin: 0;
+  margin-bottom: 0.666rem;
+}
+.itemArticle sup {
+  line-height: 0;
+}
+.itemArticle img:not(.img-portrait):not(.img-small):not(.img-tiny), .itemArticle video, .itemArticle iframe:not(.instagram-media), .itemArticle pre {
+  position: relative !important;
+  max-width: 100vw;
+  height: auto;
+  margin: 0.666rem 0;
+  border: 0;
+}
+.itemArticle img:not(.img-portrait):not(.img-small):not(.img-tiny), .itemArticle video, .itemArticle pre {
+  height: auto !important;
+}
+.itemArticle img:not(.img-portrait):not(.img-small):not(.img-tiny), .itemArticle video, .itemArticle iframe, .itemArticle pre {
+  width: 100vw;
+  max-width: 100vw;
+  width: 100vw !important;
+  left: calc(-4vw - 1px);
+  overflow: scroll;
+}
+@media (min-width: 600px) {
+  .itemArticle img:not(.img-portrait):not(.img-small):not(.img-tiny), .itemArticle video, .itemArticle iframe, .itemArticle pre {
+    left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw) !important;
+  }
+}
+@media (min-width: 800px) {
+  .itemArticle img:not(.img-portrait):not(.img-small):not(.img-tiny), .itemArticle video, .itemArticle iframe, .itemArticle pre {
+    width: 100% !important;
+    left: 0;
+    margin-right: 0 !important;
+  }
+}
+body.landscape .itemArticle img:not(.img-portrait):not(.img-small):not(.img-tiny), body.landscape .itemArticle video, body.landscape .itemArticle iframe, body.landscape .itemArticle pre {
+  width: 100% !important;
+  left: 0;
+  margin-right: 0 !important;
+}
+@media (min-width: 600px) {
+  .itemArticle .twitter-tweet iframe {
+    left: auto;
+    width: 100% important;
+    max-width: 100%;
+  }
+}
+.itemArticle pre {
+  background-color: white;
+  border-bottom: 1px solid hsl(0, 0%, 93%);
+}
+.itemArticle img.img-portrait, .itemArticle img.img-small {
+  margin: 0.5rem 0 1rem;
+  max-width: calc(100vw - 1rem) !important;
+  width: auto !important;
+  height: auto;
+}
+.itemArticle figure img.img-portrait, .itemArticle figure img.img-small {
+  width: calc(100% - 1rem);
+  margin-bottom: 0;
+}
+.itemArticle figure img, .itemArticle figure iframe {
+  margin: 0;
+  left: 0;
+  border-bottom: 0;
+}
+@media (min-width: 600px) {
+  .itemArticle figure.figure-small {
+    margin-right: 0.5rem;
+    left: 0;
+  }
+  .itemArticle figure.figure-small figcaption {
+    margin: 0;
+    padding: 0.25rem 0.5rem;
+  }
+  .itemArticle figure.figure-small img {
+    width: 100% !important;
+    margin-left: 0;
+    margin-top: 0;
+    float: none;
+  }
+  .itemArticle p + figure.figure-small {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+}
+.itemArticle > figure:first-child, .itemArticle > img:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > figure:first-child, .itemArticle > *:not(figure):first-child > img:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > figure:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > img:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > figure:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > figure:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > figure:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > figure:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > figure:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img:first-child:not(.img-small) {
+  position: relative;
+  top: -2rem;
+  margin-top: 0;
+  margin-bottom: 0rem;
+}
+.itemArticle > iframe:first-child, .itemArticle > p:first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > p:first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > p:first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > p:first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > p:first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > p:first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > p:first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > iframe:first-child, .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > p:first-child > iframe:first-child {
+  margin-top: 0;
+}
+.itemArticle > img.img-portrait:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > img.img-portrait:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > img.img-portrait:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img.img-portrait:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img.img-portrait:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img.img-portrait:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img.img-portrait:first-child:not(.img-small), .itemArticle > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > *:not(figure):first-child > img.img-portrait:first-child:not(.img-small) {
+  top: -1.5rem;
+}
+.itemArticle > *:empty + figure:first-child, .itemArticle > *:empty + img:first-child, .itemArticle > *:empty:first-child + *:first-of-type + figure:first-child, .itemArticle > *:empty:first-child + *:first-of-type + img:first-child, .itemArticle > *:first-child > *:empty + figure:first-child, .itemArticle > *:first-child > *:empty + img:first-child, .itemArticle > *:first-child > *:first-child > *:empty + figure:first-child, .itemArticle > *:first-child > *:first-child > *:empty + img:first-child, .itemArticle > *:first-child > *:first-child > *:first-child > *:empty + figure:first-child, .itemArticle > *:first-child > *:first-child > *:first-child > *:empty + img:first-child {
+  position: relative;
+  top: -2rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.itemArticle *:not(.twitter-tweet) > iframe:not(.instagram-media), .itemArticle iframe video {
+  height: 55vw !important;
+}
+.itemArticle blockquote, .itemArticle .pullquote, .itemArticle aside {
+  margin: 0 0 1rem;
+  font-size: 0.55rem;
+  line-height: 1rem;
+  padding: 1rem 0;
+  position: relative;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+.itemArticle blockquote blockquote, .itemArticle blockquote .pullquote, .itemArticle blockquote aside, .itemArticle .pullquote blockquote, .itemArticle .pullquote .pullquote, .itemArticle .pullquote aside, .itemArticle aside blockquote, .itemArticle aside .pullquote, .itemArticle aside aside {
+  margin: 0;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  position: relative;
+}
+.itemArticle blockquote > p:last-of-type, .itemArticle .pullquote > p:last-of-type, .itemArticle aside > p:last-of-type {
+  margin-bottom: 0;
+}
+.itemArticle blockquote.is-quote p:first-child, .itemArticle .pullquote.is-quote p:first-child, .itemArticle aside.is-quote p:first-child {
+  text-indent: -0.45em;
+}
+.itemArticle blockquote::after, .itemArticle .pullquote::after, .itemArticle aside::after {
+  content: "";
+  display: block;
+  background-color: rgba(255, 255, 255, 0.75);
+  width: 100vw;
+  height: 100%;
+  left: calc(50% - 50vw);
+  position: absolute;
+  z-index: -1;
+  top: 0;
+}
+.itemArticle .pullquote, .itemArticle aside {
+  color: white;
+}
+.itemArticle .pullquote::after, .itemArticle aside::after {
+  background-color: var(--feed-color);
+}
+.itemArticle blockquote.short-blockquote, .itemArticle .pullquote, .itemArticle aside {
+  border: none;
+  font-size: 1rem;
+  line-height: 1.33rem;
+  font-style: normal;
+  padding: 1rem 1.5rem 1rem 1rem;
+  margin: 1rem 0;
+  text-align: left;
+}
+.itemArticle blockquote.short-blockquote a, .itemArticle .pullquote a, .itemArticle aside a {
+  color: var(--feed-color) !important;
+}
+.itemArticle figure cite {
+  display: none;
+}
+.itemArticle figcaption, .itemArticle .caption, .itemArticle .img-caption, .itemArticle .img-caption__desc, .itemArticle img + small {
+  position: relative;
+  top: -0.5rem;
+  font-size: 0.5rem;
+  font-weight: 300;
+  line-height: 0.67rem;
+  color: hsl(0, 0%, 50%);
+  text-align: left;
+}
+.itemArticle figcaption a, .itemArticle .caption a, .itemArticle .img-caption a, .itemArticle .img-caption__desc a, .itemArticle img + small a {
+  color: hsl(0, 0%, 50%);
+}
+.itemArticle *:not(figcaption) > *:not(figcaption).caption:not(figcaption) {
+  display: block;
+  margin: -0.666rem -4vw 1.666rem;
+}
+.itemArticle *:not(figcaption) > *:not(figcaption).caption:not(figcaption) + .caption:not(figcaption) {
+  margin-top: -1.666rem;
+}
+.itemArticle img + small {
+  display: block;
+  margin: -2.25rem -4vw 1rem;
+}
+.itemArticle a.unused, .itemArticle a.unused:active, .itemArticle a.unused:visited {
+  color: inherit !important;
+  /*text-decoration: none;*/
+  background-image: linear-gradient(to bottom, hsla(0, 0%, 0%, 0) 19px, hsla(60, 100%, 39%, 0.3) 19px, hsla(60, 100%, 39%, 0.3) 24px);
+  /*display: inline-block;*/
+  /*padding-bottom: 0;*/
+  /*line-height: .5;*/
+}
+.itemArticle a.unused img, .itemArticle a.unused:active img, .itemArticle a.unused:visited img {
+  /* hide link gradient */
+  margin-bottom: -6px;
+}
+.itemArticle figure {
+  padding: 0;
+  margin: 1rem 0;
+  text-align: center;
+}
+.itemArticle iframe {
+  max-width: 100%;
+}
+.itemArticle twitter-widget {
+  margin: 4vw auto !important;
+}
+.itemArticle .twitter-tweet {
+  display: block !important;
+}
+.itemArticle pre {
+  font-size: 14px;
+  line-height: 1.4;
+  overflow: scroll;
+  color: hsl(0, 0%, 20%);
+  padding: 14px;
+}
+.itemArticle ul, .itemArticle ol {
+  list-style-type: none;
+  padding-left: 0;
+}
+.itemArticle li {
+  padding: 0 0 0.5rem;
+}
+.itemArticle li:before {
+  width: 0.4rem;
+  content: "";
+  float: left;
+  height: 0.15rem;
+  margin-right: 0.2rem;
+  margin-bottom: 0.1rem;
+  margin-top: 0.4rem;
+  border-radius: 0.075rem;
+}
+.itemArticle ul li:before, .itemArticle ol li:before {
+  background-color: var(--feed-color);
+}
+.itemArticle header {
+  font-weight: 500;
+}
+.itemArticle figure input {
+  display: none;
+}
+.itemArticle table, .itemArticle th, .itemArticle td {
+  max-width: 92vw !important;
+}
+.dark-background .itemArticle img:not(.img-portrait):not(.img-small), .dark-background .itemArticle video, .dark-background .itemArticle iframe, .dark-background .itemArticle pre {
+  border-bottom: 1px solid hsl(0, 0%, 7%);
+}
+.dark-background .itemArticle blockquote {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.dark-background .itemArticle blockquote, .dark-background .itemArticle figcaption, .dark-background .itemArticle img + small {
+  border-bottom: 3px solid rgba(0, 0, 0, 0.1);
+}
+.dark-background .itemArticle figcaption, .dark-background .itemArticle img + small {
+  color: hsl(0, 0%, 80%);
+}
+.dark-background .itemArticle blockquote:not(.pullquote) {
+  background-color: hsl(241, 4%, 11%);
+  color: hsl(0, 0%, 90%) !important;
+}
+.dark-background .itemArticle blockquote:not(.pullquote)::after {
+  background-color: hsl(241, 4%, 11%);
+}
+.dark-background .itemArticle pre {
+  background-color: hsl(241, 4%, 11%);
+  color: hsl(0, 0%, 80%);
+}
+
+article {
+  margin-bottom: 168px;
+}
+
+hr {
+  margin-bottom: 1.5rem;
+  margin-top: 1.5rem;
+  width: 100px;
+  height: 16px;
+  border-radius: 8px;
+  background-color: var(--feed-color);
+  border: 0;
+}
+
+.itemArticle > p:not(.short-para):first-of-type:first-letter, .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4rem;
+  line-height: 0.6;
+  display: block;
+  margin-right: 0.1rem;
+  text-decoration: none;
+}
+.itemArticle > p:not(.short-para):first-of-type.firstPara, .itemArticle > div:first-of-type > p:not(.short-para):first-of-type.firstPara, .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type.firstPara {
+  border-top: 0;
+  padding-top: 0;
+}
+.itemArticle > p:not(.short-para):first-of-type > em:first-letter, .itemArticle > div:first-of-type > p:not(.short-para):first-of-type > em:first-letter, .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type > em:first-letter {
+  font-size: inherit;
+}
+.itemArticle.dropCapIsDrop > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapIsDrop > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapIsDrop > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0;
+  float: left;
+}
+.itemArticle.dropCapSize2.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize2.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize2.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize2.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 1.825rem;
+}
+.itemArticle.dropCapSize2.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize2.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize2.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize2.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.46rem;
+}
+.itemArticle.dropCapSize2.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 2.05rem;
+}
+.itemArticle.dropCapSize2.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.35rem;
+}
+.itemArticle.dropCapSize2.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 1.95rem;
+}
+.itemArticle.dropCapSize2.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.33rem;
+}
+.itemArticle.dropCapSize2.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 1.9rem;
+}
+.itemArticle.dropCapSize2.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.47rem;
+}
+.itemArticle.dropCapSize2.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 1.95rem;
+}
+.itemArticle.dropCapSize2.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.35rem;
+}
+.itemArticle.dropCapSize2.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 1.95rem;
+}
+.itemArticle.dropCapSize2.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.4rem;
+}
+.itemArticle.dropCapSize2.bodyFontSans3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 2rem;
+}
+.itemArticle.dropCapSize2.bodyFontSans3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.3rem;
+}
+.itemArticle.dropCapSize2.bodyFontSans4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 1.95rem;
+}
+.itemArticle.dropCapSize2.bodyFontSans4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize2.bodyFontSans4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.42rem;
+}
+.itemArticle.dropCapSize3.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize3.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize3.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize3.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 3.05rem;
+}
+.itemArticle.dropCapSize3.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize3.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize3.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize3.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.6rem;
+}
+.itemArticle.dropCapSize3.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 3.37rem;
+}
+.itemArticle.dropCapSize3.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.43rem;
+}
+.itemArticle.dropCapSize3.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 3.36rem;
+}
+.itemArticle.dropCapSize3.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.36rem;
+}
+.itemArticle.dropCapSize3.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 3.15rem;
+}
+.itemArticle.dropCapSize3.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.63rem;
+}
+.itemArticle.dropCapSize3.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 3.38rem;
+}
+.itemArticle.dropCapSize3.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.37rem;
+}
+.itemArticle.dropCapSize3.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 3.35rem;
+}
+.itemArticle.dropCapSize3.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.54rem;
+}
+.itemArticle.dropCapSize3.bodyFontSans3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 3.42rem;
+}
+.itemArticle.dropCapSize3.bodyFontSans3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.325rem;
+}
+.itemArticle.dropCapSize3.bodyFontSans4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 3.3rem;
+}
+.itemArticle.dropCapSize3.bodyFontSans4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize3.bodyFontSans4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.55rem;
+}
+.itemArticle.dropCapSize4.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize4.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize4.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize4.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4.3rem;
+}
+.itemArticle.dropCapSize4.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize4.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize4.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize4.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.75rem;
+}
+.itemArticle.dropCapSize4.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4.78rem;
+}
+.itemArticle.dropCapSize4.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.41rem;
+}
+.itemArticle.dropCapSize4.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4.73rem;
+}
+.itemArticle.dropCapSize4.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.4rem;
+}
+.itemArticle.dropCapSize4.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4.45rem;
+}
+.itemArticle.dropCapSize4.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.75rem;
+}
+.itemArticle.dropCapSize4.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4.73rem;
+}
+.itemArticle.dropCapSize4.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.41rem;
+}
+.itemArticle.dropCapSize4.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4.65rem;
+}
+.itemArticle.dropCapSize4.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.64rem;
+}
+.itemArticle.dropCapSize4.bodyFontSans3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4.85rem;
+}
+.itemArticle.dropCapSize4.bodyFontSans3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.325rem;
+}
+.itemArticle.dropCapSize4.bodyFontSans4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 4.55rem;
+}
+.itemArticle.dropCapSize4.bodyFontSans4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize4.bodyFontSans4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.7rem;
+}
+.itemArticle.dropCapSize5.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize5.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize5.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize5.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 5.6rem;
+}
+.itemArticle.dropCapSize5.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize5.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize5.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize5.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.9rem;
+}
+.itemArticle.dropCapSize5.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 6.18rem;
+}
+.itemArticle.dropCapSize5.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.51rem;
+}
+.itemArticle.dropCapSize5.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 6.13rem;
+}
+.itemArticle.dropCapSize5.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.42rem;
+}
+.itemArticle.dropCapSize5.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 5.8rem;
+}
+.itemArticle.dropCapSize5.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.9rem;
+}
+.itemArticle.dropCapSize5.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 6.13rem;
+}
+.itemArticle.dropCapSize5.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.44rem;
+}
+.itemArticle.dropCapSize5.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 6.1rem;
+}
+.itemArticle.dropCapSize5.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize5.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.77rem;
+}
+.itemArticle.dropCapSize6.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize6.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize6.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize6.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 6.75rem;
+}
+.itemArticle.dropCapSize6.bodyFontSerif1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize6.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize6.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapSize6.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 1.03rem;
+}
+.itemArticle.dropCapSize6.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 7.62rem;
+}
+.itemArticle.dropCapSize6.bodyFontSerif2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.55rem;
+}
+.itemArticle.dropCapSize6.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 7.58rem;
+}
+.itemArticle.dropCapSize6.bodyFontSerif3 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif3 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif3 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.56rem;
+}
+.itemArticle.dropCapSize6.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 7rem;
+}
+.itemArticle.dropCapSize6.bodyFontSerif4 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif4 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSerif4 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 1.1rem;
+}
+.itemArticle.dropCapSize6.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 7.5rem;
+}
+.itemArticle.dropCapSize6.bodyFontSans1 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSans1 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSans1 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.475rem;
+}
+.itemArticle.dropCapSize6.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 7.45rem;
+}
+.itemArticle.dropCapSize6.bodyFontSans2 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSans2 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize6.bodyFontSans2 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.92rem;
+}
+.itemArticle.dropCapSize7 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize7 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize7 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-size: 7.1rem;
+}
+.itemArticle.dropCapSize7 > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize7 > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapSize7 > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  margin-top: 0.6rem;
+}
+.itemArticle.dropCapIsBold:not(.dropCapIsStroke) > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapIsBold:not(.dropCapIsStroke) > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .itemArticle.dropCapIsBold:not(.dropCapIsStroke) > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapIsBold > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapIsBold > div:first-of-type > p:not(.short-para):first-of-type:first-letter, .android .itemArticle.dropCapIsBold > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  font-weight: 700;
+}
+
+.single-char-para {
+  text-align: center;
+  margin: 2rem;
+}
+
+.bodyFontSerif1 {
+  font-family: "LibreBaskerville-Regular", serif;
+}
+.bodyFontSerif1 em, .bodyFontSerif1 i {
+  font-family: "LibreBaskerville-Italic";
+  font-style: normal;
+}
+.bodyFontSerif1 strong, .bodyFontSerif1 b {
+  font-family: "LibreBaskerville-Bold";
+  font-weight: normal;
+}
+.bodyFontSerif1 strong em, .bodyFontSerif1 em strong, .bodyFontSerif1 b i, .bodyFontSerif1 i b {
+  font-family: "LibreBaskerville-Italic", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.bodyFontSerif1 .itemArticle > p:not(.short-para):first-of-type:first-line, .bodyFontSerif1 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .bodyFontSerif1 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "LibreBaskerville-Bold";
+}
+.bodyFontSerif1 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "LibreBaskerville-Bold";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.bodyFontSerif1 > p:first-of-type.short-para:not(.ends-with-colon) em, .bodyFontSerif1 > p:first-of-type.short-para:not(.ends-with-colon) i, .bodyFontSerif1 > p:first-of-type.short-para:not(.ends-with-colon) strong, .bodyFontSerif1 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "LibreBaskerville-Italic";
+  font-style: normal;
+}
+.bodyFontSerif1 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+
+.bodyFontSans1 {
+  font-family: "IBMPlexSans", sans-serif;
+}
+.bodyFontSans1 em, .bodyFontSans1 i {
+  font-family: "IBMPlexSans-Italic", sans-serif;
+  font-style: normal;
+}
+.bodyFontSans1 strong, .bodyFontSans1 b {
+  font-family: "IBMPlexSans-Bold", sans-serif;
+  font-weight: normal;
+}
+.bodyFontSans1 strong em, .bodyFontSans1 em strong, .bodyFontSans1 b i, .bodyFontSans1 i b {
+  font-family: "IBMPlexSans-BoldItalic", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.bodyFontSans1 .itemArticle > p:not(.short-para):first-of-type:first-line, .bodyFontSans1 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .bodyFontSans1 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "IBMPlexSans-Bold";
+}
+.bodyFontSans1 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "IBMPlexSans-Bold";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.bodyFontSans1 > p:first-of-type.short-para:not(.ends-with-colon) em, .bodyFontSans1 > p:first-of-type.short-para:not(.ends-with-colon) i, .bodyFontSans1 > p:first-of-type.short-para:not(.ends-with-colon) strong, .bodyFontSans1 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "IBMPlexSans-BoldItalic";
+  font-style: normal;
+}
+.bodyFontSans1 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+
+.bodyFontSerif2 {
+  font-family: "Iowan Old Style", "Cardo", serif;
+}
+.bodyFontSerif2 em, .bodyFontSerif2 i {
+  font-family: "IowanOldStyle-Italic", "Cardo-Italic", sans-serif;
+  font-style: normal;
+}
+.bodyFontSerif2 strong, .bodyFontSerif2 b {
+  font-family: "IowanOldStyle-Bold", "Cardo-Bold", sans-serif;
+  font-weight: normal;
+}
+.bodyFontSerif2 strong em, .bodyFontSerif2 em strong, .bodyFontSerif2 b i, .bodyFontSerif2 i b {
+  font-family: "IowanOldStyle-BoldItalic", "Cardo-Bold", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.bodyFontSerif2 .itemArticle > p:not(.short-para):first-of-type:first-line, .bodyFontSerif2 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .bodyFontSerif2 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "IowanOldStyle-Bold, Cardo-Bold";
+}
+.bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "IowanOldStyle-Bold, Cardo-Bold";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) em, .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) i, .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) strong, .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "IowanOldStyle-BoldItalic, Cardo-Bold";
+  font-style: normal;
+}
+.bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+.android .bodyFontSerif2, .web .bodyFontSerif2 {
+  font-family: "LibreBaskerville-Regular", serif;
+}
+.android .bodyFontSerif2 em, .android .bodyFontSerif2 i, .web .bodyFontSerif2 em, .web .bodyFontSerif2 i {
+  font-family: "LibreBaskerville-Italic", sans-serif;
+  font-style: normal;
+}
+.android .bodyFontSerif2 strong, .android .bodyFontSerif2 b, .web .bodyFontSerif2 strong, .web .bodyFontSerif2 b {
+  font-family: "LibreBaskerville-Bold", sans-serif;
+  font-weight: normal;
+}
+.android .bodyFontSerif2 strong em, .android .bodyFontSerif2 em strong, .android .bodyFontSerif2 b i, .android .bodyFontSerif2 i b, .web .bodyFontSerif2 strong em, .web .bodyFontSerif2 em strong, .web .bodyFontSerif2 b i, .web .bodyFontSerif2 i b {
+  font-family: "LibreBaskerville-BoldItalic", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.android .bodyFontSerif2 .itemArticle > p:not(.short-para):first-of-type:first-line, .android .bodyFontSerif2 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .android .bodyFontSerif2 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line, .web .bodyFontSerif2 .itemArticle > p:not(.short-para):first-of-type:first-line, .web .bodyFontSerif2 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .web .bodyFontSerif2 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "LibreBaskerville-Bold";
+}
+.android .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon), .web .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "LibreBaskerville-Bold";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.android .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) em, .android .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) i, .android .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) strong, .android .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) b, .web .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) em, .web .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) i, .web .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) strong, .web .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "LibreBaskerville-BoldItalic";
+  font-style: normal;
+}
+.android .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) a, .web .bodyFontSerif2 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+
+.bodyFontSans2 {
+  font-family: "AvenirNext-Regular", serif;
+}
+.bodyFontSans2 em, .bodyFontSans2 i {
+  font-family: "AvenirNext-Italic", sans-serif;
+  font-style: normal;
+}
+.bodyFontSans2 strong, .bodyFontSans2 b {
+  font-family: "AvenirNext-Bold", sans-serif;
+  font-weight: normal;
+}
+.bodyFontSans2 strong em, .bodyFontSans2 em strong, .bodyFontSans2 b i, .bodyFontSans2 i b {
+  font-family: "AvenirNext-BoldItalic", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.bodyFontSans2 .itemArticle > p:not(.short-para):first-of-type:first-line, .bodyFontSans2 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .bodyFontSans2 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "AvenirNext-Bold";
+}
+.bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "AvenirNext-Bold";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) em, .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) i, .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) strong, .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "AvenirNext-BoldItalic";
+  font-style: normal;
+}
+.bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+.android .bodyFontSans2, .web .bodyFontSans2 {
+  font-family: "NunitoSans-Regular", serif;
+}
+.android .bodyFontSans2 em, .android .bodyFontSans2 i, .web .bodyFontSans2 em, .web .bodyFontSans2 i {
+  font-family: "NunitoSans-Italic", sans-serif;
+  font-style: normal;
+}
+.android .bodyFontSans2 strong, .android .bodyFontSans2 b, .web .bodyFontSans2 strong, .web .bodyFontSans2 b {
+  font-family: "NunitoSans-Bold", sans-serif;
+  font-weight: normal;
+}
+.android .bodyFontSans2 strong em, .android .bodyFontSans2 em strong, .android .bodyFontSans2 b i, .android .bodyFontSans2 i b, .web .bodyFontSans2 strong em, .web .bodyFontSans2 em strong, .web .bodyFontSans2 b i, .web .bodyFontSans2 i b {
+  font-family: "NunitoSans-BoldItalic", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.android .bodyFontSans2 .itemArticle > p:not(.short-para):first-of-type:first-line, .android .bodyFontSans2 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .android .bodyFontSans2 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line, .web .bodyFontSans2 .itemArticle > p:not(.short-para):first-of-type:first-line, .web .bodyFontSans2 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .web .bodyFontSans2 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "NunitoSans-Bold";
+}
+.android .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon), .web .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "NunitoSans-Bold";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.android .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) em, .android .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) i, .android .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) strong, .android .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) b, .web .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) em, .web .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) i, .web .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) strong, .web .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "NunitoSans-BoldItalic";
+  font-style: normal;
+}
+.android .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) a, .web .bodyFontSans2 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+
+.bodyFontSerif3 {
+  font-family: "IBMPlexSerif", serif;
+}
+.bodyFontSerif3 em, .bodyFontSerif3 i {
+  font-family: "IBMPlexSerif-Italic", sans-serif;
+  font-style: normal;
+}
+.bodyFontSerif3 strong, .bodyFontSerif3 b {
+  font-family: "IBMPlexSerif-Bold", sans-serif;
+  font-weight: normal;
+}
+.bodyFontSerif3 strong em, .bodyFontSerif3 em strong, .bodyFontSerif3 b i, .bodyFontSerif3 i b {
+  font-family: "IBMPlexSerif-BoldItalic", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.bodyFontSerif3 .itemArticle > p:not(.short-para):first-of-type:first-line, .bodyFontSerif3 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .bodyFontSerif3 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "IBMPlexSerif-Bold";
+}
+.bodyFontSerif3 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "IBMPlexSerif-Bold";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.bodyFontSerif3 > p:first-of-type.short-para:not(.ends-with-colon) em, .bodyFontSerif3 > p:first-of-type.short-para:not(.ends-with-colon) i, .bodyFontSerif3 > p:first-of-type.short-para:not(.ends-with-colon) strong, .bodyFontSerif3 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "IBMPlexSerif-BoldItalic";
+  font-style: normal;
+}
+.bodyFontSerif3 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+
+.bodyFontSans3 {
+  font-family: "Montserrat-Regular", serif;
+}
+.bodyFontSans3 em, .bodyFontSans3 i {
+  font-family: "Montserrat-Italic", sans-serif;
+  font-style: normal;
+}
+.bodyFontSans3 strong, .bodyFontSans3 b {
+  font-family: "Montserrat-Bold", sans-serif;
+  font-weight: normal;
+}
+.bodyFontSans3 strong em, .bodyFontSans3 em strong, .bodyFontSans3 b i, .bodyFontSans3 i b {
+  font-family: "Montserrat-BoldItalic", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.bodyFontSans3 .itemArticle > p:not(.short-para):first-of-type:first-line, .bodyFontSans3 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .bodyFontSans3 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "Montserrat-Bold";
+}
+.bodyFontSans3 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "Montserrat-Bold";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.bodyFontSans3 > p:first-of-type.short-para:not(.ends-with-colon) em, .bodyFontSans3 > p:first-of-type.short-para:not(.ends-with-colon) i, .bodyFontSans3 > p:first-of-type.short-para:not(.ends-with-colon) strong, .bodyFontSans3 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "Montserrat-BoldItalic";
+  font-style: normal;
+}
+.bodyFontSans3 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+
+.bodyFontSerif4 {
+  font-family: "Reforma1969-Blanca", serif;
+}
+.bodyFontSerif4 em, .bodyFontSerif4 i {
+  font-family: "Reforma1969-BlancaItalica", sans-serif;
+  font-style: normal;
+}
+.bodyFontSerif4 strong, .bodyFontSerif4 b {
+  font-family: "Reforma1969-Negra", sans-serif;
+  font-weight: normal;
+}
+.bodyFontSerif4 strong em, .bodyFontSerif4 em strong, .bodyFontSerif4 b i, .bodyFontSerif4 i b {
+  font-family: "Reforma1969-NegraItalica", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.bodyFontSerif4 .itemArticle > p:not(.short-para):first-of-type:first-line, .bodyFontSerif4 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .bodyFontSerif4 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "Reforma1969-Negra";
+}
+.bodyFontSerif4 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "Reforma1969-Negra";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.bodyFontSerif4 > p:first-of-type.short-para:not(.ends-with-colon) em, .bodyFontSerif4 > p:first-of-type.short-para:not(.ends-with-colon) i, .bodyFontSerif4 > p:first-of-type.short-para:not(.ends-with-colon) strong, .bodyFontSerif4 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "Reforma1969-NegraItalica";
+  font-style: normal;
+}
+.bodyFontSerif4 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+
+.bodyFontSans4 {
+  font-family: "Reforma2018-Blanca", serif;
+}
+.bodyFontSans4 em, .bodyFontSans4 i {
+  font-family: "Reforma2018-BlancaItalica", sans-serif;
+  font-style: normal;
+}
+.bodyFontSans4 strong, .bodyFontSans4 b {
+  font-family: "Reforma2018-Negra", sans-serif;
+  font-weight: normal;
+}
+.bodyFontSans4 strong em, .bodyFontSans4 em strong, .bodyFontSans4 b i, .bodyFontSans4 i b {
+  font-family: "Reforma2018-NegraItalica", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+.bodyFontSans4 .itemArticle > p:not(.short-para):first-of-type:first-line, .bodyFontSans4 .itemArticle > div:first-of-type > p:not(.short-para):first-of-type:first-line, .bodyFontSans4 .itemArticle > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-line {
+  font-family: "Reforma2018-Negra";
+}
+.bodyFontSans4 > p:first-of-type.short-para:not(.ends-with-colon) {
+  font-family: "Reforma2018-Negra";
+  color: var(--feed-color);
+  font-size: 1.2em;
+}
+.bodyFontSans4 > p:first-of-type.short-para:not(.ends-with-colon) em, .bodyFontSans4 > p:first-of-type.short-para:not(.ends-with-colon) i, .bodyFontSans4 > p:first-of-type.short-para:not(.ends-with-colon) strong, .bodyFontSans4 > p:first-of-type.short-para:not(.ends-with-colon) b {
+  font-family: "Reforma2018-NegraItalica";
+  font-style: normal;
+}
+.bodyFontSans4 > p:first-of-type.short-para:not(.ends-with-colon) a {
+  color: var(--feed-color);
+}
+
+h1, h2, h3, h4, h5, b, strong {
+  font-weight: normal;
+}
+
+.headerFontSans1 h1, .headerFontSans1 h3, .headerFontSans1 h5 {
+  font-family: "AvenirNextCondensed-Bold";
+}
+.web .headerFontSans1 h1, .android .headerFontSans1 h1, .web .headerFontSans1 h3, .android .headerFontSans1 h3, .web .headerFontSans1 h5, .android .headerFontSans1 h5 {
+  font-family: "NunitoSans-Bold";
+}
+.headerFontSans1 h1 b, .headerFontSans1 h1 strong, .headerFontSans1 h3 b, .headerFontSans1 h3 strong, .headerFontSans1 h5 b, .headerFontSans1 h5 strong {
+  font-family: "AvenirNextCondensed-BoldItalic";
+}
+.web .headerFontSans1 h1 b, .android .headerFontSans1 h1 b, .web .headerFontSans1 h1 strong, .android .headerFontSans1 h1 strong, .web .headerFontSans1 h3 b, .android .headerFontSans1 h3 b, .web .headerFontSans1 h3 strong, .android .headerFontSans1 h3 strong, .web .headerFontSans1 h5 b, .android .headerFontSans1 h5 b, .web .headerFontSans1 h5 strong, .android .headerFontSans1 h5 strong {
+  font-family: "NunitoSans-BoldItalic";
+}
+.headerFontSans1 h2, .headerFontSans1 h4 {
+  font-family: "AvenirNext-Medium";
+}
+.web .headerFontSans1 h2, .android .headerFontSans1 h2, .web .headerFontSans1 h4, .android .headerFontSans1 h4 {
+  font-family: "NunitoSans-Regular";
+}
+.headerFontSans1 h2 b, .headerFontSans1 h2 strong, .headerFontSans1 h4 b, .headerFontSans1 h4 strong {
+  font-family: "AvenirNext-MediumItalic";
+}
+.web .headerFontSans1 h2 b, .android .headerFontSans1 h2 b, .web .headerFontSans1 h2 strong, .android .headerFontSans1 h2 strong, .web .headerFontSans1 h4 b, .android .headerFontSans1 h4 b, .web .headerFontSans1 h4 strong, .android .headerFontSans1 h4 strong {
+  font-family: "NunitoSans-Italic";
+}
+.headerFontSans1 figcaption, .headerFontSans1 img + small, .headerFontSans1 .caption, .headerFontSans1 .img-caption, .headerFontSans1 .img-caption__desc, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) {
+  font-family: "AvenirNext-MediumItalic";
+}
+.web .headerFontSans1 figcaption, .android .headerFontSans1 figcaption, .web .headerFontSans1 img + small, .android .headerFontSans1 img + small, .web .headerFontSans1 .caption, .android .headerFontSans1 .caption, .web .headerFontSans1 .img-caption, .android .headerFontSans1 .img-caption, .web .headerFontSans1 .img-caption__desc, .android .headerFontSans1 .img-caption__desc, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote), .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) {
+  font-family: "NunitoSans-Italic";
+}
+.headerFontSans1 figcaption em, .headerFontSans1 figcaption i, .headerFontSans1 img + small em, .headerFontSans1 img + small i, .headerFontSans1 .caption em, .headerFontSans1 .caption i, .headerFontSans1 .img-caption em, .headerFontSans1 .img-caption i, .headerFontSans1 .img-caption__desc em, .headerFontSans1 .img-caption__desc i, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) em, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) i {
+  font-family: "AvenirNext-Medium";
+}
+.web .headerFontSans1 figcaption em, .android .headerFontSans1 figcaption em, .web .headerFontSans1 figcaption i, .android .headerFontSans1 figcaption i, .web .headerFontSans1 img + small em, .android .headerFontSans1 img + small em, .web .headerFontSans1 img + small i, .android .headerFontSans1 img + small i, .web .headerFontSans1 .caption em, .android .headerFontSans1 .caption em, .web .headerFontSans1 .caption i, .android .headerFontSans1 .caption i, .web .headerFontSans1 .img-caption em, .android .headerFontSans1 .img-caption em, .web .headerFontSans1 .img-caption i, .android .headerFontSans1 .img-caption i, .web .headerFontSans1 .img-caption__desc em, .android .headerFontSans1 .img-caption__desc em, .web .headerFontSans1 .img-caption__desc i, .android .headerFontSans1 .img-caption__desc i, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) em, .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) em, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) i, .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) i {
+  font-family: "NunitoSans-Regular";
+}
+.headerFontSans1 figcaption strong, .headerFontSans1 figcaption b, .headerFontSans1 img + small strong, .headerFontSans1 img + small b, .headerFontSans1 .caption strong, .headerFontSans1 .caption b, .headerFontSans1 .img-caption strong, .headerFontSans1 .img-caption b, .headerFontSans1 .img-caption__desc strong, .headerFontSans1 .img-caption__desc b, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) strong, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) b {
+  font-family: "AvenirNext-BoldItalic";
+}
+.web .headerFontSans1 figcaption strong, .android .headerFontSans1 figcaption strong, .web .headerFontSans1 figcaption b, .android .headerFontSans1 figcaption b, .web .headerFontSans1 img + small strong, .android .headerFontSans1 img + small strong, .web .headerFontSans1 img + small b, .android .headerFontSans1 img + small b, .web .headerFontSans1 .caption strong, .android .headerFontSans1 .caption strong, .web .headerFontSans1 .caption b, .android .headerFontSans1 .caption b, .web .headerFontSans1 .img-caption strong, .android .headerFontSans1 .img-caption strong, .web .headerFontSans1 .img-caption b, .android .headerFontSans1 .img-caption b, .web .headerFontSans1 .img-caption__desc strong, .android .headerFontSans1 .img-caption__desc strong, .web .headerFontSans1 .img-caption__desc b, .android .headerFontSans1 .img-caption__desc b, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) strong, .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) strong, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) b, .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) b {
+  font-family: "NunitoSans-BoldItalic";
+}
+.headerFontSans1 figcaption em strong, .headerFontSans1 figcaption strong em, .headerFontSans1 figcaption b i, .headerFontSans1 figcaption i b, .headerFontSans1 img + small em strong, .headerFontSans1 img + small strong em, .headerFontSans1 img + small b i, .headerFontSans1 img + small i b, .headerFontSans1 .caption em strong, .headerFontSans1 .caption strong em, .headerFontSans1 .caption b i, .headerFontSans1 .caption i b, .headerFontSans1 .img-caption em strong, .headerFontSans1 .img-caption strong em, .headerFontSans1 .img-caption b i, .headerFontSans1 .img-caption i b, .headerFontSans1 .img-caption__desc em strong, .headerFontSans1 .img-caption__desc strong em, .headerFontSans1 .img-caption__desc b i, .headerFontSans1 .img-caption__desc i b, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) em strong, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) strong em, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) b i, .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) i b {
+  font-family: "AvenirNext-Bold";
+}
+.web .headerFontSans1 figcaption em strong, .android .headerFontSans1 figcaption em strong, .web .headerFontSans1 figcaption strong em, .android .headerFontSans1 figcaption strong em, .web .headerFontSans1 figcaption b i, .android .headerFontSans1 figcaption b i, .web .headerFontSans1 figcaption i b, .android .headerFontSans1 figcaption i b, .web .headerFontSans1 img + small em strong, .android .headerFontSans1 img + small em strong, .web .headerFontSans1 img + small strong em, .android .headerFontSans1 img + small strong em, .web .headerFontSans1 img + small b i, .android .headerFontSans1 img + small b i, .web .headerFontSans1 img + small i b, .android .headerFontSans1 img + small i b, .web .headerFontSans1 .caption em strong, .android .headerFontSans1 .caption em strong, .web .headerFontSans1 .caption strong em, .android .headerFontSans1 .caption strong em, .web .headerFontSans1 .caption b i, .android .headerFontSans1 .caption b i, .web .headerFontSans1 .caption i b, .android .headerFontSans1 .caption i b, .web .headerFontSans1 .img-caption em strong, .android .headerFontSans1 .img-caption em strong, .web .headerFontSans1 .img-caption strong em, .android .headerFontSans1 .img-caption strong em, .web .headerFontSans1 .img-caption b i, .android .headerFontSans1 .img-caption b i, .web .headerFontSans1 .img-caption i b, .android .headerFontSans1 .img-caption i b, .web .headerFontSans1 .img-caption__desc em strong, .android .headerFontSans1 .img-caption__desc em strong, .web .headerFontSans1 .img-caption__desc strong em, .android .headerFontSans1 .img-caption__desc strong em, .web .headerFontSans1 .img-caption__desc b i, .android .headerFontSans1 .img-caption__desc b i, .web .headerFontSans1 .img-caption__desc i b, .android .headerFontSans1 .img-caption__desc i b, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) em strong, .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) em strong, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) strong em, .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) strong em, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) b i, .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) b i, .web .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) i b, .android .headerFontSans1 blockquote:not(.short-blockquote):not(.pullquote) i b {
+  font-family: "NunitoSans-Bold";
+}
+.headerFontSans1.itemTitle p {
+  font-family: "Lato";
+  font-weight: 300;
+}
+.headerFontSans1.itemTitle p em, .headerFontSans1.itemTitle p i {
+  font-family: "Lato";
+}
+.headerFontSans1.itemTitle p strong, .headerFontSans1.itemTitle p b {
+  font-family: "Lato";
+  font-weight: 700;
+}
+.headerFontSans1.itemTitle p em strong, .headerFontSans1.itemTitle p strong em, .headerFontSans1.itemTitle p i b, .headerFontSans1.itemTitle p b i {
+  font-family: "Lato";
+  font-weight: 700;
+}
+
+.headerFontSans2 h1, .headerFontSans2 h3, .headerFontSans2 h5 {
+  font-family: "Poppins-ExtraBold";
+}
+.headerFontSans2 h1 b, .headerFontSans2 h1 strong, .headerFontSans2 h1 i, .headerFontSans2 h3 b, .headerFontSans2 h3 strong, .headerFontSans2 h3 i, .headerFontSans2 h5 b, .headerFontSans2 h5 strong, .headerFontSans2 h5 i {
+  font-family: "Poppins-ExtraBoldItalic";
+}
+.web .headerFontSans2.isItalic h1 {
+  font-family: "Poppins-ExtraBoldItalic";
+}
+.headerFontSans2 h2, .headerFontSans2 h4 {
+  font-family: "Poppins-Regular";
+}
+.headerFontSans2 h2 b, .headerFontSans2 h2 strong, .headerFontSans2 h2 i, .headerFontSans2 h4 b, .headerFontSans2 h4 strong, .headerFontSans2 h4 i {
+  font-family: "Poppins-Italic";
+}
+.headerFontSans2 figcaption, .headerFontSans2 img + small, .headerFontSans2 .caption, .headerFontSans2 .img-caption, .headerFontSans2 .img-caption__desc, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) {
+  font-family: "Poppins-Italic";
+}
+.headerFontSans2 figcaption em, .headerFontSans2 figcaption i, .headerFontSans2 img + small em, .headerFontSans2 img + small i, .headerFontSans2 .caption em, .headerFontSans2 .caption i, .headerFontSans2 .img-caption em, .headerFontSans2 .img-caption i, .headerFontSans2 .img-caption__desc em, .headerFontSans2 .img-caption__desc i, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) em, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) i {
+  font-family: "Poppins-Regular";
+}
+.headerFontSans2 figcaption strong, .headerFontSans2 figcaption b, .headerFontSans2 img + small strong, .headerFontSans2 img + small b, .headerFontSans2 .caption strong, .headerFontSans2 .caption b, .headerFontSans2 .img-caption strong, .headerFontSans2 .img-caption b, .headerFontSans2 .img-caption__desc strong, .headerFontSans2 .img-caption__desc b, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) strong, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) b {
+  font-family: "Poppins-ExtraBoldItalic";
+}
+.headerFontSans2 figcaption em strong, .headerFontSans2 figcaption strong em, .headerFontSans2 figcaption b i, .headerFontSans2 figcaption i b, .headerFontSans2 img + small em strong, .headerFontSans2 img + small strong em, .headerFontSans2 img + small b i, .headerFontSans2 img + small i b, .headerFontSans2 .caption em strong, .headerFontSans2 .caption strong em, .headerFontSans2 .caption b i, .headerFontSans2 .caption i b, .headerFontSans2 .img-caption em strong, .headerFontSans2 .img-caption strong em, .headerFontSans2 .img-caption b i, .headerFontSans2 .img-caption i b, .headerFontSans2 .img-caption__desc em strong, .headerFontSans2 .img-caption__desc strong em, .headerFontSans2 .img-caption__desc b i, .headerFontSans2 .img-caption__desc i b, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) em strong, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) strong em, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) b i, .headerFontSans2 blockquote:not(.short-blockquote):not(.pullquote) i b {
+  font-family: "Poppins-ExtraBold";
+}
+.headerFontSans2.itemTitle p {
+  font-family: "Poppins";
+}
+.headerFontSans2.itemTitle p em, .headerFontSans2.itemTitle p i {
+  font-family: "Poppins-Italic";
+}
+.headerFontSans2.itemTitle p strong, .headerFontSans2.itemTitle p b {
+  font-family: "Poppins-Bold";
+}
+.headerFontSans2.itemTitle p em strong, .headerFontSans2.itemTitle p strong em, .headerFontSans2.itemTitle p i b, .headerFontSans2.itemTitle p b i {
+  font-family: "Poppins-BoldItalic";
+}
+
+.headerFontSans3 h1, .headerFontSans3 h3, .headerFontSans3 h5 {
+  font-family: "Montserrat-Bold";
+}
+.headerFontSans3 h1 b, .headerFontSans3 h1 strong, .headerFontSans3 h3 b, .headerFontSans3 h3 strong, .headerFontSans3 h5 b, .headerFontSans3 h5 strong {
+  font-family: "Montserrat-BoldItalic";
+}
+.web .headerFontSans3.isItalic h1 {
+  font-family: "Montserrat-BoldItalic";
+}
+.headerFontSans3 h2, .headerFontSans3 h4 {
+  font-family: "Montserrat-Regular";
+}
+.headerFontSans3 h2 b, .headerFontSans3 h2 strong, .headerFontSans3 h4 b, .headerFontSans3 h4 strong {
+  font-family: "Montserrat-Italic";
+}
+.headerFontSans3 figcaption, .headerFontSans3 img + small, .headerFontSans3 .caption, .headerFontSans3 .img-caption, .headerFontSans3 .img-caption__desc, .headerFontSans3 blockquote:not(.short-blockquote):not(.pullquote) {
+  font-family: "Montserrat-Italic";
+}
+.headerFontSans3 figcaption em, .headerFontSans3 figcaption i, .headerFontSans3 img + small em, .headerFontSans3 img + small i, .headerFontSans3 .caption em, .headerFontSans3 .caption i, .headerFontSans3 .img-caption em, .headerFontSans3 .img-caption i, .headerFontSans3 .img-caption__desc em, .headerFontSans3 .img-caption__desc i, .headerFontSans3 blockquote:not(.short-blockquote):not(.pullquote) em, .headerFontSans3 blockquote:not(.short-blockquote):not(.pullquote) i {
+  font-family: "Montserrat-Regular";
+}
+.headerFontSans3 figcaption strong, .headerFontSans3 figcaption b, .headerFontSans3 img + small strong, .headerFontSans3 img + small b, .headerFontSans3 .caption strong, .headerFontSans3 .caption b, .headerFontSans3 .img-caption strong, .headerFontSans3 .img-caption b, .headerFontSans3 .img-caption__desc strong, .headerFontSans3 .img-caption__desc b, .headerFontSans3 blockquote:not(.short-blockquote):not(.pullquote) strong, .headerFontSans3 blockquote:not(.short-blockquote):not(.pullquote) b {
+  font-family: "Montserrat-BoldItalic";
+}
+.headerFontSans3.itemTitle p {
+  font-family: "Montserrat-Regular";
+}
+.headerFontSans3.itemTitle p em, .headerFontSans3.itemTitle p i {
+  font-family: "Montserrat-Italic";
+}
+.headerFontSans3.itemTitle p strong, .headerFontSans3.itemTitle p b {
+  font-family: "Montserrat-Bold";
+}
+.headerFontSans3.itemTitle p em strong, .headerFontSans3.itemTitle p strong em, .headerFontSans3.itemTitle p i b, .headerFontSans3.itemTitle p b i {
+  font-family: "Montserrat-BoldItalic";
+}
+
+.headerFontSans4 h1, .headerFontSans4 h3, .headerFontSans4 h5 {
+  font-family: "Reforma2018-Negra";
+}
+.headerFontSans4 h1 b, .headerFontSans4 h1 strong, .headerFontSans4 h3 b, .headerFontSans4 h3 strong, .headerFontSans4 h5 b, .headerFontSans4 h5 strong {
+  font-family: "Reforma2018-NegraItalica";
+}
+.web .headerFontSans4.isItalic h1 {
+  font-family: "Reforma2018-NegraItalica";
+}
+.headerFontSans4 h2, .headerFontSans4 h4 {
+  font-family: "Reforma2018-Blanca";
+}
+.headerFontSans4 h2 b, .headerFontSans4 h2 strong, .headerFontSans4 h4 b, .headerFontSans4 h4 strong {
+  font-family: "Reforma2018-BlancaItalica";
+}
+.headerFontSans4 figcaption, .headerFontSans4 img + small, .headerFontSans4 .caption, .headerFontSans4 .img-caption, .headerFontSans4 .img-caption__desc, .headerFontSans4 blockquote:not(.short-blockquote):not(.pullquote) {
+  font-family: "Reforma2018-BlancaItalica";
+}
+.headerFontSans4 figcaption em, .headerFontSans4 figcaption i, .headerFontSans4 img + small em, .headerFontSans4 img + small i, .headerFontSans4 .caption em, .headerFontSans4 .caption i, .headerFontSans4 .img-caption em, .headerFontSans4 .img-caption i, .headerFontSans4 .img-caption__desc em, .headerFontSans4 .img-caption__desc i, .headerFontSans4 blockquote:not(.short-blockquote):not(.pullquote) em, .headerFontSans4 blockquote:not(.short-blockquote):not(.pullquote) i {
+  font-family: "Reforma2018-Blanca";
+}
+.headerFontSans4 figcaption strong, .headerFontSans4 figcaption b, .headerFontSans4 img + small strong, .headerFontSans4 img + small b, .headerFontSans4 .caption strong, .headerFontSans4 .caption b, .headerFontSans4 .img-caption strong, .headerFontSans4 .img-caption b, .headerFontSans4 .img-caption__desc strong, .headerFontSans4 .img-caption__desc b, .headerFontSans4 blockquote:not(.short-blockquote):not(.pullquote) strong, .headerFontSans4 blockquote:not(.short-blockquote):not(.pullquote) b {
+  font-family: "Reforma2018-NegraItalica";
+}
+.headerFontSans4.itemTitle p {
+  font-family: "Reforma2018-Blanca";
+}
+.headerFontSans4.itemTitle p em, .headerFontSans4.itemTitle p i {
+  font-family: "Reforma2018-BlancaItalica";
+}
+.headerFontSans4.itemTitle p strong, .headerFontSans4.itemTitle p b {
+  font-family: "Reforma2018-Negra";
+}
+.headerFontSans4.itemTitle p em strong, .headerFontSans4.itemTitle p strong em, .headerFontSans4.itemTitle p i b, .headerFontSans4.itemTitle p b i {
+  font-family: "Reforma2018-NegraItalica";
+}
+
+.headerFontSerif1 h1, .headerFontSerif1 h3, .headerFontSerif1 h5, .headerFontSerif3 h1, .headerFontSerif3 h3, .headerFontSerif3 h5 {
+  font-family: "PlayfairDisplay-Bold";
+}
+.headerFontSerif1 h1 b, .headerFontSerif1 h1 strong, .headerFontSerif1 h3 b, .headerFontSerif1 h3 strong, .headerFontSerif1 h5 b, .headerFontSerif1 h5 strong, .headerFontSerif3 h1 b, .headerFontSerif3 h1 strong, .headerFontSerif3 h3 b, .headerFontSerif3 h3 strong, .headerFontSerif3 h5 b, .headerFontSerif3 h5 strong {
+  font-family: "PlayfairDisplay-BoldItalic";
+}
+.web .headerFontSerif1.isItalic h1, .web .headerFontSerif3.isItalic h1 {
+  font-family: "IBMPlexSerif-BoldItalic";
+}
+.headerFontSerif1 h2, .headerFontSerif1 h4, .headerFontSerif3 h2, .headerFontSerif3 h4 {
+  font-family: "PlayfairDisplay-Regular";
+}
+.headerFontSerif1 h2 b, .headerFontSerif1 h2 strong, .headerFontSerif1 h4 b, .headerFontSerif1 h4 strong, .headerFontSerif3 h2 b, .headerFontSerif3 h2 strong, .headerFontSerif3 h4 b, .headerFontSerif3 h4 strong {
+  font-family: "PlayfairDisplay-RegularItalic";
+}
+.headerFontSerif1 figcaption, .headerFontSerif1 img + small, .headerFontSerif1 .caption, .headerFontSerif1 .img-caption, .headerFontSerif1 .img-caption__desc, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote), .headerFontSerif3 figcaption, .headerFontSerif3 img + small, .headerFontSerif3 .caption, .headerFontSerif3 .img-caption, .headerFontSerif3 .img-caption__desc, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) {
+  font-family: "IBMPlexSerif-Italic";
+}
+.headerFontSerif1 figcaption em, .headerFontSerif1 figcaption i, .headerFontSerif1 img + small em, .headerFontSerif1 img + small i, .headerFontSerif1 .caption em, .headerFontSerif1 .caption i, .headerFontSerif1 .img-caption em, .headerFontSerif1 .img-caption i, .headerFontSerif1 .img-caption__desc em, .headerFontSerif1 .img-caption__desc i, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote) em, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote) i, .headerFontSerif3 figcaption em, .headerFontSerif3 figcaption i, .headerFontSerif3 img + small em, .headerFontSerif3 img + small i, .headerFontSerif3 .caption em, .headerFontSerif3 .caption i, .headerFontSerif3 .img-caption em, .headerFontSerif3 .img-caption i, .headerFontSerif3 .img-caption__desc em, .headerFontSerif3 .img-caption__desc i, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) em, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) i {
+  font-family: "IBMPlexSerif";
+}
+.headerFontSerif1 figcaption strong, .headerFontSerif1 figcaption b, .headerFontSerif1 img + small strong, .headerFontSerif1 img + small b, .headerFontSerif1 .caption strong, .headerFontSerif1 .caption b, .headerFontSerif1 .img-caption strong, .headerFontSerif1 .img-caption b, .headerFontSerif1 .img-caption__desc strong, .headerFontSerif1 .img-caption__desc b, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote) strong, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote) b, .headerFontSerif3 figcaption strong, .headerFontSerif3 figcaption b, .headerFontSerif3 img + small strong, .headerFontSerif3 img + small b, .headerFontSerif3 .caption strong, .headerFontSerif3 .caption b, .headerFontSerif3 .img-caption strong, .headerFontSerif3 .img-caption b, .headerFontSerif3 .img-caption__desc strong, .headerFontSerif3 .img-caption__desc b, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) strong, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) b {
+  font-family: "IBMPlexSerif-BoldItalic";
+}
+.headerFontSerif1 figcaption em strong, .headerFontSerif1 figcaption strong em, .headerFontSerif1 figcaption i b, .headerFontSerif1 figcaption b i, .headerFontSerif1 img + small em strong, .headerFontSerif1 img + small strong em, .headerFontSerif1 img + small i b, .headerFontSerif1 img + small b i, .headerFontSerif1 .caption em strong, .headerFontSerif1 .caption strong em, .headerFontSerif1 .caption i b, .headerFontSerif1 .caption b i, .headerFontSerif1 .img-caption em strong, .headerFontSerif1 .img-caption strong em, .headerFontSerif1 .img-caption i b, .headerFontSerif1 .img-caption b i, .headerFontSerif1 .img-caption__desc em strong, .headerFontSerif1 .img-caption__desc strong em, .headerFontSerif1 .img-caption__desc i b, .headerFontSerif1 .img-caption__desc b i, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote) em strong, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote) strong em, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote) i b, .headerFontSerif1 blockquote:not(.short-blockquote):not(.pullquote) b i, .headerFontSerif3 figcaption em strong, .headerFontSerif3 figcaption strong em, .headerFontSerif3 figcaption i b, .headerFontSerif3 figcaption b i, .headerFontSerif3 img + small em strong, .headerFontSerif3 img + small strong em, .headerFontSerif3 img + small i b, .headerFontSerif3 img + small b i, .headerFontSerif3 .caption em strong, .headerFontSerif3 .caption strong em, .headerFontSerif3 .caption i b, .headerFontSerif3 .caption b i, .headerFontSerif3 .img-caption em strong, .headerFontSerif3 .img-caption strong em, .headerFontSerif3 .img-caption i b, .headerFontSerif3 .img-caption b i, .headerFontSerif3 .img-caption__desc em strong, .headerFontSerif3 .img-caption__desc strong em, .headerFontSerif3 .img-caption__desc i b, .headerFontSerif3 .img-caption__desc b i, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) em strong, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) strong em, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) i b, .headerFontSerif3 blockquote:not(.short-blockquote):not(.pullquote) b i {
+  font-family: "PlayfairDisplay-Bold";
+}
+.headerFontSerif1.itemTitle p, .headerFontSerif3.itemTitle p {
+  font-family: "IBMPlexSerif";
+}
+.headerFontSerif1.itemTitle p em, .headerFontSerif1.itemTitle p i, .headerFontSerif3.itemTitle p em, .headerFontSerif3.itemTitle p i {
+  font-family: "IBMPlexSerif-Italic";
+}
+.headerFontSerif1.itemTitle p strong, .headerFontSerif1.itemTitle p b, .headerFontSerif3.itemTitle p strong, .headerFontSerif3.itemTitle p b {
+  font-family: "IBMPlexSerif-Bold";
+}
+.headerFontSerif1.itemTitle p em strong, .headerFontSerif1.itemTitle p strong em, .headerFontSerif1.itemTitle p i b, .headerFontSerif1.itemTitle p b i, .headerFontSerif3.itemTitle p em strong, .headerFontSerif3.itemTitle p strong em, .headerFontSerif3.itemTitle p i b, .headerFontSerif3.itemTitle p b i {
+  font-family: "IBMPlexSerif-BoldItalic";
+}
+
+.headerFontSerif2 h1, .headerFontSerif2 h3, .headerFontSerif2 h5, .headerFontSerif4 h1, .headerFontSerif4 h3, .headerFontSerif4 h5 {
+  font-family: "Reforma1969-Negra";
+}
+.headerFontSerif2 h1 b, .headerFontSerif2 h1 strong, .headerFontSerif2 h3 b, .headerFontSerif2 h3 strong, .headerFontSerif2 h5 b, .headerFontSerif2 h5 strong, .headerFontSerif4 h1 b, .headerFontSerif4 h1 strong, .headerFontSerif4 h3 b, .headerFontSerif4 h3 strong, .headerFontSerif4 h5 b, .headerFontSerif4 h5 strong {
+  font-family: "Reforma1969-NegraItalica";
+}
+.web .headerFontSerif2.isItalic h1, .web .headerFontSerif4.isItalic h1 {
+  font-family: "Reforma1969-NegraItalica";
+}
+.headerFontSerif2 h2, .headerFontSerif2 h4, .headerFontSerif4 h2, .headerFontSerif4 h4 {
+  font-family: "Reforma1969-Blanca";
+}
+.headerFontSerif2 h2 b, .headerFontSerif2 h2 strong, .headerFontSerif2 h4 b, .headerFontSerif2 h4 strong, .headerFontSerif4 h2 b, .headerFontSerif4 h2 strong, .headerFontSerif4 h4 b, .headerFontSerif4 h4 strong {
+  font-family: "Reforma1969-BlancaItalica";
+}
+.headerFontSerif2 figcaption, .headerFontSerif2 img + small, .headerFontSerif2 .caption, .headerFontSerif2 .img-caption, .headerFontSerif2 .img-caption__desc, .headerFontSerif2 blockquote:not(.short-blockquote):not(.pullquote), .headerFontSerif4 figcaption, .headerFontSerif4 img + small, .headerFontSerif4 .caption, .headerFontSerif4 .img-caption, .headerFontSerif4 .img-caption__desc, .headerFontSerif4 blockquote:not(.short-blockquote):not(.pullquote) {
+  font-family: "Reforma1969-BlancaItalica";
+}
+.headerFontSerif2 figcaption em, .headerFontSerif2 figcaption i, .headerFontSerif2 img + small em, .headerFontSerif2 img + small i, .headerFontSerif2 .caption em, .headerFontSerif2 .caption i, .headerFontSerif2 .img-caption em, .headerFontSerif2 .img-caption i, .headerFontSerif2 .img-caption__desc em, .headerFontSerif2 .img-caption__desc i, .headerFontSerif2 blockquote:not(.short-blockquote):not(.pullquote) em, .headerFontSerif2 blockquote:not(.short-blockquote):not(.pullquote) i, .headerFontSerif4 figcaption em, .headerFontSerif4 figcaption i, .headerFontSerif4 img + small em, .headerFontSerif4 img + small i, .headerFontSerif4 .caption em, .headerFontSerif4 .caption i, .headerFontSerif4 .img-caption em, .headerFontSerif4 .img-caption i, .headerFontSerif4 .img-caption__desc em, .headerFontSerif4 .img-caption__desc i, .headerFontSerif4 blockquote:not(.short-blockquote):not(.pullquote) em, .headerFontSerif4 blockquote:not(.short-blockquote):not(.pullquote) i {
+  font-family: "Reforma1969-Blanca";
+}
+.headerFontSerif2 figcaption strong, .headerFontSerif2 figcaption b, .headerFontSerif2 img + small strong, .headerFontSerif2 img + small b, .headerFontSerif2 .caption strong, .headerFontSerif2 .caption b, .headerFontSerif2 .img-caption strong, .headerFontSerif2 .img-caption b, .headerFontSerif2 .img-caption__desc strong, .headerFontSerif2 .img-caption__desc b, .headerFontSerif2 blockquote:not(.short-blockquote):not(.pullquote) strong, .headerFontSerif2 blockquote:not(.short-blockquote):not(.pullquote) b, .headerFontSerif4 figcaption strong, .headerFontSerif4 figcaption b, .headerFontSerif4 img + small strong, .headerFontSerif4 img + small b, .headerFontSerif4 .caption strong, .headerFontSerif4 .caption b, .headerFontSerif4 .img-caption strong, .headerFontSerif4 .img-caption b, .headerFontSerif4 .img-caption__desc strong, .headerFontSerif4 .img-caption__desc b, .headerFontSerif4 blockquote:not(.short-blockquote):not(.pullquote) strong, .headerFontSerif4 blockquote:not(.short-blockquote):not(.pullquote) b {
+  font-family: "Reforma1969-NegraItalica";
+}
+.headerFontSerif2.itemTitle p, .headerFontSerif4.itemTitle p {
+  font-family: "Reforma1969-Blanca";
+}
+.headerFontSerif2.itemTitle p em, .headerFontSerif2.itemTitle p i, .headerFontSerif4.itemTitle p em, .headerFontSerif4.itemTitle p i {
+  font-family: "Reforma1969-BlancaItalica";
+}
+.headerFontSerif2.itemTitle p strong, .headerFontSerif2.itemTitle p b, .headerFontSerif4.itemTitle p strong, .headerFontSerif4.itemTitle p b {
+  font-family: "Reforma1969-Negra";
+}
+.headerFontSerif2.itemTitle p em strong, .headerFontSerif2.itemTitle p strong em, .headerFontSerif2.itemTitle p i b, .headerFontSerif2.itemTitle p b i, .headerFontSerif4.itemTitle p em strong, .headerFontSerif4.itemTitle p strong em, .headerFontSerif4.itemTitle p i b, .headerFontSerif4.itemTitle p b i {
+  font-family: "Reforma1969-NegraItalica";
+}
+
+.feedflare, .mc-embed-signup {
+  display: none !important;
+}
+
+.itemArticle a, .itemArticle a:active, .itemArticle a:visited {
+  text-decoration-color: var(--feed-color);
+  -webkit-text-decoration-color: var(--feed-color);
+}
+.itemArticle *:not(:first-of-type) div:before,
+.itemArticle * div:not(:first-of-type):before,
+.itemArticle div:not(:first-of-type):before {
+  background-color: var(--feed-color);
+}
+html:not(.dark-background) .itemArticle:not(.dropCapIsMonochrome) > p:not(.short-para):first-of-type:first-letter, html:not(.dark-background) .itemArticle:not(.dropCapIsMonochrome) > div:first-of-type > p:not(.short-para):first-of-type:first-letter, html:not(.dark-background) .itemArticle:not(.dropCapIsMonochrome) > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  color: var(--feed-color);
+}
+html:not(.android) > body:not(.web) .itemArticle.dropCapIsStroke > p:not(.short-para):first-of-type:first-letter, html:not(.android) > body:not(.web) .itemArticle.dropCapIsStroke > div:first-of-type > p:not(.short-para):first-of-type:first-letter, html:not(.android) > body:not(.web) .itemArticle.dropCapIsStroke > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  color: transparent;
+  -webkit-text-stroke: 2px #444444;
+}
+.dark-background html:not(.android) > body:not(.web) .itemArticle.dropCapIsStroke > p:not(.short-para):first-of-type, .dark-background html:not(.android) > body:not(.web) .itemArticle.dropCapIsStroke > div:first-of-type > p:not(.short-para):first-of-type, .dark-background html:not(.android) > body:not(.web) .itemArticle.dropCapIsStroke > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type {
+  color: #ddd;
+}
+html:not(.android) body:not(.web) .itemArticle.dropCapIsStroke:not(.dropCapIsMonochrome) > p:not(.short-para):first-of-type:first-letter, html:not(.android) body:not(.web) .itemArticle.dropCapIsStroke:not(.dropCapIsMonochrome) > div:first-of-type > p:not(.short-para):first-of-type:first-letter, html:not(.android) body:not(.web) .itemArticle.dropCapIsStroke:not(.dropCapIsMonochrome) > div:first-of-type > div:first-of-type > p:not(.short-para):first-of-type:first-letter {
+  -webkit-text-stroke-color: var(--feed-color);
+}
+
+body .itemArticle.dropCapIsMonochrome > p:not(.short-para):first-of-type:first-letter {
+  color: #000;
+}
+.dark-background body .itemArticle.dropCapIsMonochrome > p:not(.short-para):first-of-type:first-letter {
+  color: #ddd;
+}
+
+.highlight {
+  background-color: rgba(200, 200, 100, 0.5);
+}
+
+.active-highlight {
+  background-color: rgb(220, 220, 50);
+}
+
+.newsletter table {
+  padding: 0;
+  -webkit-border-horizontal-spacing: 0;
+  width: 92vw;
+  max-width: 92vw;
+  padding: 0 4vw;
+  margin-left: calc(50% - 50vw);
+}
+.newsletter table table {
+  padding: 0;
+  margin: 0;
+}
+@media only screen and (min-device-width: 600px) {
+  .newsletter table, .newsletter td {
+    max-width: calc(24rem - 4vw) !important;
+    width: calc(24rem - 4vw) !important;
+    margin-left: calc(50% - 12rem - 2vw);
+  }
+}
+
+.itemArticle table.email-body-container .subscribe-widget, .itemArticle table.email-body-container .powered-by-substack {
+  display: none;
+}
+.itemArticle table.email-body-container .post-header {
+  display: none;
+}
+.itemArticle table.email-body-container .post-header, .itemArticle table.email-body-container .email-ufi-2-bottom {
+  padding-bottom: 4vw;
+}
+.itemArticle table.email-body-container .post-header .post-title, .itemArticle table.email-body-container .post-header .subtitle, .itemArticle table.email-body-container .email-ufi-2-bottom .post-title, .itemArticle table.email-body-container .email-ufi-2-bottom .subtitle {
+  display: none;
+}
+.itemArticle table.email-body-container .post-header table, .itemArticle table.email-body-container .post-header td, .itemArticle table.email-body-container .post-header tr, .itemArticle table.email-body-container .post-header img, .itemArticle table.email-body-container .email-ufi-2-bottom table, .itemArticle table.email-body-container .email-ufi-2-bottom td, .itemArticle table.email-body-container .email-ufi-2-bottom tr, .itemArticle table.email-body-container .email-ufi-2-bottom img {
+  max-width: 83vw !important;
+  width: auto !important;
+  margin: 0 !important;
+  display: inline;
+}
+.itemArticle table.email-body-container .post-header table.post-meta td > a > img.custom-css-email-avatar, .itemArticle table.email-body-container .email-ufi-2-bottom table.post-meta td > a > img.custom-css-email-avatar {
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 25px !important;
+}
+.itemArticle table.email-body-container .post-header a.email-icon-button, .itemArticle table.email-body-container .email-ufi-2-bottom a.email-icon-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #666;
+  display: block;
+  border-radius: 17px;
+}
+.itemArticle table.email-body-container .post-header a.email-icon-button > .icon, .itemArticle table.email-body-container .email-ufi-2-bottom a.email-icon-button > .icon {
+  width: 20px !important;
+  margin: 6px 0 0 6px !important;
+  left: 0;
+}
+.itemArticle table.email-body-container .post-header a.email-button-outline, .itemArticle table.email-body-container .email-ufi-2-bottom a.email-button-outline {
+  width: 100px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+.itemArticle table.email-body-container .post-header a.email-button-outline > .email-button-text, .itemArticle table.email-body-container .email-ufi-2-bottom a.email-button-outline > .email-button-text {
+  font-size: 0.4rem;
+}
+.itemArticle table.email-body-container .post-header a.email-button-outline > .icon, .itemArticle table.email-body-container .email-ufi-2-bottom a.email-button-outline > .icon {
+  width: 30px !important;
+  margin: 0;
+  margin-right: 0px;
+  left: 0;
+}
+.itemArticle table.email-body-container figure:has(figcaption + img) {
+  display: flex;
+  flex-direction: column;
+}
+.itemArticle table.email-body-container figure:has(figcaption + img) figcaption {
+  order: 2;
+}
+.itemArticle table.email-body-container figure:has(figcaption + img) img {
+  order: 1;
+}
+
+html.onboarding {
+  --logo1: hsl(186, 40%, 50%);
+  --logo2: hsl(360, 70%, 60%);
+  --logo3: hsl(260, 30%, 30%);
+  --bg: hsl(46, 23%, 83%);
+  --text: hsl(300, 20%, 20%);
+  font-size: 7vw;
+}
+html.onboarding.onboarding-1 {
+  --text: white;
+}
+html.onboarding.dark-background {
+  --text: hsl(300, 20%, 90%);
+}
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (-webkit-max-device-pixel-ratio: 2) {
+  html.onboarding {
+    font-size: 4vw;
+  }
+}
+html.onboarding body {
+  margin: 0;
+  width: 100vw;
+  background-color: var(--bg);
+  color: white;
+  overflow: hidden;
+}
+html.onboarding .bg1 {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  width: 10000px;
+  background-image: url("../img/ream@2x.png");
+  background-size: 20000px;
+  background-position: 50% 50%;
+  animation: floating 20s infinite alternate;
+}
+html.onboarding .bg1:before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+@keyframes floating {
+  from {
+    transform: translate(0, 0px);
+  }
+  to {
+    transform: translate(-500px, 0px);
+  }
+}
+html.onboarding.onboarding-1 .bg1 {
+  background-position: 50% 25%;
+}
+html.onboarding.onboarding-2 .bg1 {
+  background-position: 50% 75%;
+}
+html.onboarding:not(.onboarding-4) body::before {
+  content: "";
+  z-index: 0;
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-image: url("../img/onboarding-bg/onboarding-bg-1@3x.png");
+  background-repeat: no-repeat;
+  background-position-x: left;
+  background-position-y: calc(100% - 20px);
+  background-size: 100%;
+  opacity: 0.5;
+}
+html.onboarding.dark-background body::after {
+  opacity: 1;
+}
+html.onboarding .bg1::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  -webkit-backdrop-filter: blur(200px);
+  backdrop-filter: blur(200px);
+  background-color: rgba(255, 255, 255, 0.5);
+}
+html.onboarding.onboarding-1 body::before {
+  background-image: url("../img/onboarding-bg/onboarding-bg-2@3x.png");
+}
+html.onboarding.onboarding-2 body::before {
+  background-image: url("../img/onboarding-bg/onboarding-bg-3@3x.png");
+}
+html.onboarding article, html.onboarding .everything {
+  padding: 0 1rem;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+html.onboarding article {
+  height: 100%;
+  justify-content: space-around;
+}
+html.onboarding .everything {
+  padding: 0;
+  height: 100%;
+  margin-top: calc(50vh - 1rem);
+  margin-bottom: 35vh;
+  justify-content: space-around;
+}
+@media only screen and (min-device-width: 320px) and (max-device-width: 376px) and (-webkit-max-device-pixel-ratio: 2) {
+  html.onboarding .everything {
+    margin-top: calc(40vh - 1rem);
+  }
+}
+html.onboarding.onboarding-1 .everything {
+  margin-top: calc(40vh - 1rem);
+}
+html.onboarding h1, html.onboarding h2 {
+  color: var(--logo3);
+  font-size: 2rem;
+  font-family: PTSerif-Bold;
+  font-weight: inherit;
+  line-height: 1;
+  margin-top: 0;
+  margin-bottom: 0;
+  text-align: center;
+}
+html.onboarding h2 {
+  font-size: 1.5rem;
+}
+html.onboarding:not(.onboarding-3) div.everything::before, html.onboarding:not(.onboarding-3) h2::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 20vh;
+  top: 25%;
+  transform: translateY(-50%);
+  background-image: url("../img/ream@2x.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+html.onboarding hr {
+  border-top-style: none;
+  margin: 2em;
+}
+html.onboarding.onboarding-0 div.content {
+  align-self: flex-end;
+  width: 66%;
+}
+html.onboarding.onboarding-0 div.content p {
+  text-align: right;
+}
+html.onboarding div.content {
+  align-self: center;
+  width: 100%;
+}
+html.onboarding div.content p {
+  text-align: left;
+}
+html.onboarding p {
+  font-family: "IBMPlexSans";
+  color: var(--text);
+  font-size: 0.666rem;
+  line-height: 1rem;
+  margin: 0 0 1rem;
+}
+html.onboarding p strong {
+  font-family: "IBMPlexSans-Bold";
+}
+html.onboarding p em {
+  font-family: "IBMPlexSans-Italic";
+}
+html.onboarding p.subhead {
+  color: var(--logo3);
+  margin-bottom: 8vh;
+}
+html.onboarding a {
+  color: var(--text);
+}
+html.onboarding .swipe {
+  position: absolute;
+  width: 100%;
+  bottom: 1rem;
+  text-align: center;
+  font-size: 0.5rem;
+  font-family: "IBMPlexSans-Italic";
+  color: var(--text);
+}
+html.onboarding img {
+  display: block;
+  margin: -1rem auto 1rem;
+  max-width: 100%;
+}
+html.onboarding.dark-background body {
+  background-color: hsl(240, 0%, 0%);
+  color: hsl(0, 0%, 90%);
+}
+html.onboarding.dark-background body, html.onboarding.dark-background body a, html.onboarding.dark-background body a:active, html.onboarding.dark-background body a:visited {
+  color: hsl(0, 0%, 90%);
+}
+
+html.onboarding.onboarding-1:not(.dark-background) body {
+  background-color: var(--logo2);
+}
+html.onboarding.onboarding-1:not(.dark-background) body h1 {
+  color: var(--bg);
+}
+
+html.onboarding.onboarding-2:not(.dark-background) body {
+  background-color: var(--logo1);
+}
+html.onboarding.onboarding-2:not(.dark-background) body h2 {
+  color: var(--logo1);
+}
+html.onboarding.onboarding-2:not(.dark-background) body p {
+  color: var(--logo3);
+}
+
+.web.font-size-3 {
+  font-size: 28px;
+}
+.web.hasCoverImage .coverHolder {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  display: flex;
+  align-items: flex-end;
+}
+.web .itemTitle {
+  margin: 1rem auto 0;
+  width: 27rem;
+  z-index: 2;
+  position: relative;
+}
+.web .itemTitle h1, .web .itemTitle h2, .web .itemTitle h3, .web .itemTitle h4, .web .itemTitle h5 {
+  line-height: 1.1;
+}
+.web .itemTitle p {
+  font-size: 0.7rem;
+}
+.web .itemTitle .date-published {
+  font-size: 0.6rem;
+  font-family: "IBMPlexMono-Light" !important;
+}
+.web .itemTitle.center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.web .itemTitle.isUpperCase h1 {
+  text-transform: uppercase;
+}
+.web .itemTitle.bg.hasCoverImage h1 {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: black;
+  padding: 0.5rem;
+}
+.web .itemTitle.center::after {
+  margin: 0 calc(50% - 50vw) 2rem;
+}
+.web.hasCoverImage .itemTitle {
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: 1rem 0 0;
+  max-width: 900px;
+}
+.web.hasCoverImage .itemTitle.center h1 {
+  text-align: center;
+}
+.web.hasCoverImage .itemTitle.top {
+  top: 0;
+  bottom: auto;
+}
+.web.hasCoverImage .itemTitle.middle {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.web.hasCoverImage .itemTitle.bg h1 {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  color: black;
+}
+.web.hasCoverImage .itemTitle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin-bottom: 2rem;
+  width: 100vw;
+  height: calc(100% + 2rem);
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 40%, rgba(0, 0, 0, 0.3) 80%, rgba(0, 0, 0, 0) 100%);
+}
+@media screen and (min-width: 32rem) {
+  .web .itemTitle {
+    padding: 1rem;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .web .itemTitle.hasCoverImage .web .itemTitle {
+    margin: 0;
+  }
+}
+.web .hasCoverImage .coverImage {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  max-height: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: var(--feed-color);
+}
+.web .articleHolder {
+  background-color: hsl(60, 17%, 96%);
+  position: relative;
+  z-index: 2;
+}
+.dark-background .web .articleHolder {
+  background-color: hsl(240, 0%, 0%);
+}
+.web h1, .web h2, .web h3, .web h4 {
+  font-weight: normal;
+}
+.web .itemTitle h4 {
+  font-size: 0.8rem;
+}
+.web .itemArticle {
+  max-width: 28rem;
+}
+.web .itemArticle figure:not(.specificity-breaker):not(.img-small):not(.img-tiny), .web .itemArticle img:not(.specificity-breaker):not(.img-small):not(.img-tiny), .web .itemArticle video:not(.specificity-breaker):not(.img-small):not(.img-tiny), .web .itemArticle iframe:not(.specificity-breaker):not(.img-small):not(.img-tiny), .web .itemArticle pre:not(.specificity-breaker):not(.img-small):not(.img-tiny) {
+  width: 100% !important;
+  height: auto;
+  left: 0 !important;
+  margin-right: 0 !important;
+}
+.web .itemArticle figcaption {
+  padding: 0;
+  margin: 0;
+}
+.web .itemArticle table, .web .itemArticle th, .web .itemArticle td {
+  max-width: 28rem !important;
+}
+.web .itemArticle img.img-portrait:not(.img-tiny), .web .itemArticle img.img-small {
+  width: 100% !important;
+  margin: 1rem 0 !important;
+  left: 0;
+}
+.web input:focus {
+  outline: 1px solid rgba(255, 255, 255, 0.3);
+}
