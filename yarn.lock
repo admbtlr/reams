@@ -1684,7 +1684,7 @@
   dependencies:
     node-forge "^1.3.3"
 
-"@expo/config-plugins@~56.0.16", "@expo/config-plugins@~56.0.17":
+"@expo/config-plugins@~56.0.16", "@expo/config-plugins@~56.0.17", "@expo/config-plugins@~56.0.8":
   version "56.0.17"
   resolved "https://registry.yarnpkg.com/@expo/config-plugins/-/config-plugins-56.0.17.tgz#1895af9451fd81f40a47f9d136a57106533962e5"
   integrity sha512-c0Ab1H2d0/dJcLzqCzjBk7YY1f328qYYCEr0Z26TcTsCN3UeNLY3uU6kABHCEqYdI8VzJFpvTu+2wwEOVJ4eEA==
@@ -7862,7 +7862,7 @@ expo-camera@~56.0.0:
   dependencies:
     barcode-detector "^3.0.0"
 
-expo-constants@~56.0.0, expo-constants@~56.0.27:
+expo-constants@~56.0.0, expo-constants@~56.0.10, expo-constants@~56.0.27:
   version "56.0.27"
   resolved "https://registry.yarnpkg.com/expo-constants/-/expo-constants-56.0.27.tgz#d9ef4834f402d0d3f867c0ca57854a81527be094"
   integrity sha512-uSCNjve0uHm81BqCn8uRfliWd6FaNMbZBNM1EH7HNWSXVf5T3J3W5laL2DHPR7m+L91JXHxqux5+qsL+C3iWrA==
@@ -7947,7 +7947,7 @@ expo-linear-gradient@~56.0.0:
   resolved "https://registry.yarnpkg.com/expo-linear-gradient/-/expo-linear-gradient-56.0.4.tgz#80560824dfedf23934cff4cfb8017c78ecc158e3"
   integrity sha512-KUp1dNSRtuMyiExhf6FJf5YUtmw2cRaPytl10HQi7isj5Yac38udmD55T2tglNYTZlvgT5+oflpyFoH15hmOcw==
 
-expo-linking@~56.0.0:
+expo-linking@~56.0.0, expo-linking@~56.0.11:
   version "56.0.19"
   resolved "https://registry.yarnpkg.com/expo-linking/-/expo-linking-56.0.19.tgz#a4859261069ef88af8af58d45955fff11ac57123"
   integrity sha512-YcSQIBNFV3W8pXJmVN64EK4Wvi+SSfSkjMRiXndLWaeYR35L2G5xmjlQBvOmgHj+3r6IizRxWQn0mKYKCOrgOw==
@@ -7990,6 +7990,15 @@ expo-server@^56.0.6:
   version "56.0.6"
   resolved "https://registry.yarnpkg.com/expo-server/-/expo-server-56.0.6.tgz#189db144efa1842836b4c8ec5e0718c0ff6a150b"
   integrity sha512-3749PixW3Fs42lFSvi8wYBbMNexb/lVtVyN50BhT0hzX37bT9HrJD4siokV5InThAkpFwdfxGQdWNuAECg9ZCg==
+
+expo-share-intent@~7.0.0:
+  version "7.0.0"
+  resolved "https://registry.yarnpkg.com/expo-share-intent/-/expo-share-intent-7.0.0.tgz#ecce2f7e97f17405ec9cf20b1f4b38bf61c02e80"
+  integrity sha512-9fVw0ObAdJMj9YlN/zkBwMKWlQakjP5xa2pf81V44sK+49GJyVT38NBJv+RtEGSK5CH2SUJHHdJ062HZG5a/AQ==
+  dependencies:
+    "@expo/config-plugins" "~56.0.8"
+    expo-constants "~56.0.10"
+    expo-linking "~56.0.11"
 
 expo-splash-screen@~56.0.0:
   version "56.0.16"
@@ -14302,16 +14311,6 @@ react-native-screens@~4.26.0:
   dependencies:
     react-freeze "^1.0.0"
     warn-once "^0.1.0"
-
-react-native-share-menu@^6.0.0:
-  version "6.0.0"
-  resolved "https://registry.yarnpkg.com/react-native-share-menu/-/react-native-share-menu-6.0.0.tgz#0398dd4537ca1138b774fcbff9b05a88c8329cf6"
-  integrity sha512-KdmRnqjI/B2MigSxGmhbYJ3WMJxKXj+0c47ANcVZ/PTzc2vtz6d1r4KQJgkBImXgNC+vowpuD2UGdPllxadr2A==
-
-react-native-shared-group-preferences@^1.1.23:
-  version "1.1.24"
-  resolved "https://registry.yarnpkg.com/react-native-shared-group-preferences/-/react-native-shared-group-preferences-1.1.24.tgz#a3454a7bdb1a26ed0e9fdf92f0fcadde8c9b0296"
-  integrity sha512-lncFBltdqXLp8H87wNZUg/P7KvaCqscQ/8GXvrRl0RIUBVVSzrKdAQyBTcsHb7mkMULmph73u41/6nQ5BvUchw==
 
 react-native-skia-android@147.1.0:
   version "147.1.0"

@@ -1,11 +1,8 @@
-import SharedGroupPreferences from 'react-native-shared-group-preferences'
 import log from '../utils/log'
 
 const feedbin = require('./feedbin')
 const feedwrangler = require('./feedwrangler')
 const reams = require('./reams')
-
-// const group = 'group.com.adam-butler.rizzle'
 
 const MAX_ITEMS_TO_DOWNLOAD = 1000
 
@@ -23,7 +20,6 @@ const backends = {
 export async function setBackend(bcknd, config = {}) {
   backend = bcknd
   await backends[backend].init(config)
-  // SharedGroupPreferences.setItem('backend', backend, group)
 }
 
 export function unsetBackend(bcknd) {

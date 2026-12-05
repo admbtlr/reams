@@ -1,6 +1,6 @@
 {
   "name": "reams",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "private": true,
   "main": "index.js",
   "scripts": {
@@ -11,8 +11,8 @@
     "deploy:web": "vercel build; cp -R dist/* .vercel/output/static; vercel deploy --prebuilt",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "nuke": "rm -rf node_modules && yarn && cd ios && rm -rf Pods && pod install && cd ..",
-    "pod-install": "cd ios && pod install && cd .."
+    "prebuild": "expo prebuild",
+    "nuke": "rm -rf node_modules ios android && yarn && npx expo prebuild --clean"
   },
   "dependencies": {
     "@invertase/react-native-apple-authentication": "^2.2.2",
@@ -53,6 +53,7 @@
     "expo-gl": "~56.0.0",
     "expo-linear-gradient": "~56.0.0",
     "expo-linking": "~56.0.0",
+    "expo-share-intent": "~7.0.0",
     "expo-splash-screen": "~56.0.0",
     "expo-sqlite": "~56.0.0",
     "expo-web-browser": "~56.0.0",
@@ -97,8 +98,6 @@
     "react-native-reanimated-image-viewer": "^1.0.2",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
-    "react-native-share-menu": "^6.0.0",
-    "react-native-shared-group-preferences": "^1.1.23",
     "react-native-svg": "15.15.4",
     "react-native-text-size": "^4.0.0-rc.1",
     "react-native-touchable-scale": "^2.0.0",

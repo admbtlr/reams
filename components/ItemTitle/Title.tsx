@@ -148,7 +148,7 @@ const Title: React.FC<TitleProps> = ({
   }, [])
 
   const measureSizes = async (sizes: number[], maxFontSize: number) => {
-    if (!displayTitle || !styles) return
+    if (!displayTitle || !styles || !rnTextSize) return
     Promise.all(
       sizes.map((size) =>
         rnTextSize.measure({
@@ -241,7 +241,7 @@ const Title: React.FC<TitleProps> = ({
       sizes.push(i--)
     }
 
-    if (typeof rnTextSize === 'undefined') {
+    if (!rnTextSize) {
       return 32
     }
 

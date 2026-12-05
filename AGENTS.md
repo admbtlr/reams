@@ -9,8 +9,12 @@ yarn android
 yarn deploy:web     # Vercel build + deploy
 
 # Clean slate
-yarn nuke           # rm node_modules, reinstall, reinstall pods
+yarn nuke           # rm node_modules + native dirs, reinstall, expo prebuild --clean
 ```
+
+### Native projects (CNG)
+
+The app uses **Continuous Native Generation**: `ios/` and `android/` are gitignored and regenerated from `app.json` via `npx expo prebuild` (runs automatically on `expo run:ios` / EAS Build). Never edit files inside `ios/` or `android/` by hand — put native customizations in config plugins under `plugins/` or in `app.json`. The share extension is provided by the `expo-share-intent` config plugin; shared URLs arrive in the main app via `useShareIntent` (see `components/ShareIntentHandler.tsx` and `components/Share.tsx`).
 
 ### Gulp asset server
 
@@ -35,7 +39,11 @@ Copy `.env.example` to `.env`. Key variables:
 
 | Area | Technology |
 |------|------------|
+<<<<<<< HEAD
 | Framework | React Native 0.83 + Expo SDK 55 (New Architecture only) |
+=======
+| Framework | React Native 0.85 + Expo SDK 56 (New Architecture only, CNG — native dirs are generated) |
+>>>>>>> 906e034367bd8cab819180ab3de7309f6234fe97
 | Language | TypeScript (`strict: true`, `allowJs: true`) — mix of `.ts`/`.tsx` and legacy `.js` |
 | Navigation | `@react-navigation` v7 (Stack + NativeStack + Drawer) |
 | State — global | Redux via RTK `configureStore` + `redux-persist` v5 |
@@ -378,11 +386,11 @@ EAS profiles (`eas.json`):
 | `preview` | Internal distribution, APK for Android |
 | `production` | Auto-increment build number, App Store / Play Store |
 
-Node version is pinned to 20.18.0 (see `.node-version`, `.nvmrc`, `.tool-versions`).
+Node version is pinned to 22.18.0 (see `.node-version`, `.nvmrc`, `.tool-versions`).
 
 Several packages require patches (applied via `patch-package` on `postinstall`):
 - `react-native-webview` — custom patches for article rendering
-- `react-native-share-menu` — iOS share extension fixes
+- (share extension is now handled by the `expo-share-intent` config plugin — no patch needed)
 - `@tensorflow/tfjs-react-native` — compatibility fixes
 - `expo-gl`, `expo-device`, `expo-dev-menu` — Expo SDK compatibility
 

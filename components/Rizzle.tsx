@@ -18,6 +18,7 @@ import * as tf from '@tensorflow/tfjs'
 import '@tensorflow/tfjs-react-native'
 import OrientationListener from './OrientationListener'
 import { PersistGate } from 'redux-persist/integration/react'
+import { ShareIntentProvider } from 'expo-share-intent'
 import HelpTipProvider from './HelpTipProvider'
 import { AuthProvider } from './AuthProvider'
 import { initStorage } from '../storage'
@@ -25,6 +26,7 @@ import RizzleModal from './RizzleModal'
 import { ModalProvider } from './ModalProvider'
 import { hslString } from '../utils/colors'
 import App from './App'
+import ShareIntentHandler from './ShareIntentHandler'
 import MigrationsProvider from './MigrationProvider'
 import log from '../utils/log'
 import { DebugProvider } from './DebugContext'
@@ -135,11 +137,14 @@ const Rizzle = () => {
               <Analytics />
               <MigrationsProvider>
                 <ModalProvider>
-                  <AppStateListenerContainer>
-                    <App />
-                    <Message />
-                    <RizzleModal />
-                  </AppStateListenerContainer>
+                  <ShareIntentProvider>
+                    <AppStateListenerContainer>
+                      <App />
+                      <Message />
+                      <RizzleModal />
+                    </AppStateListenerContainer>
+                    <ShareIntentHandler />
+                  </ShareIntentProvider>
                 </ModalProvider>
                 <HelpTipProvider />
               </MigrationsProvider>

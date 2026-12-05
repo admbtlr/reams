@@ -4,12 +4,15 @@
     "slug": "reams",
     "plugins": [
       "./plugins/withWebviewAssets",
+      "./plugins/withMinDeploymentTarget",
+      "./plugins/withSceneDelegate",
+      "./plugins/withRNTextSizePod",
       [
         "expo-splash-screen",
         {
           "image": "./assets/images/ream@3x.png",
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "imageWidth": 256,
+          "backgroundColor": "#338f99"
         }
       ],
       [
@@ -102,7 +105,19 @@
       ],
       "@sentry/react-native",
       "expo-web-browser",
-      "expo-build-properties"
+      "expo-build-properties",
+      [
+        "expo-share-intent",
+        {
+          "iosActivationRules": {
+            "NSExtensionActivationSupportsWebURLWithMaxCount": 1,
+            "NSExtensionActivationSupportsWebPageWithMaxCount": 1
+          },
+          "androidIntentFilters": [
+            "text/plain"
+          ]
+        }
+      ],
     ],
     "icon": "./assets/images/icon.png",
     "web": {
