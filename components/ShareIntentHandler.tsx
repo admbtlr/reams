@@ -17,7 +17,7 @@ import Share from './Share'
 // the RN app (the Expo dev client swallows custom-scheme URLs), so in addition
 // to useShareIntent's URL listener we poll the app group directly on app-active.
 const ShareIntentHandler: React.FC = () => {
-  const { shareIntent, hasShareIntent, resetShareIntent } = useShareIntent({ debug: true })
+  const { shareIntent, hasShareIntent, resetShareIntent } = useShareIntent()
 
   useEffect(() => {
     if (Platform.OS !== 'ios') return
@@ -35,8 +35,6 @@ const ShareIntentHandler: React.FC = () => {
     })
     return () => subscription.remove()
   }, [])
-
-  console.log('[ShareIntentHandler]', { hasShareIntent, shareIntent })
 
   if (Platform.OS === 'web' || !hasShareIntent || !shareIntent) {
     return null

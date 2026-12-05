@@ -39,7 +39,7 @@ Copy `.env.example` to `.env`. Key variables:
 
 | Area | Technology |
 |------|------------|
-| Framework | React Native 0.83 + Expo SDK 55 (New Architecture only) |
+| Framework | React Native 0.85 + Expo SDK 56 (New Architecture only, CNG — native dirs are generated) |
 | Language | TypeScript (`strict: true`, `allowJs: true`) — mix of `.ts`/`.tsx` and legacy `.js` |
 | Navigation | `@react-navigation` v7 (Stack + NativeStack + Drawer) |
 | State — global | Redux via RTK `configureStore` + `redux-persist` v5 |
@@ -382,7 +382,7 @@ EAS profiles (`eas.json`):
 | `preview` | Internal distribution, APK for Android |
 | `production` | Auto-increment build number, App Store / Play Store |
 
-Node version is pinned to 20.18.0 (see `.node-version`, `.nvmrc`, `.tool-versions`).
+Node version is pinned to 22.18.0 (see `.node-version`, `.nvmrc`, `.tool-versions`).
 
 Several packages require patches (applied via `patch-package` on `postinstall`):
 - `react-native-webview` — custom patches for article rendering
