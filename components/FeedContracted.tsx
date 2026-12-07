@@ -351,6 +351,14 @@ function FeedContracted({
     : type === 'all'
       ? unreadThinItems.filter((i) => i.hasCoverImage)
       : categoryItems.filter((i) => i?.hasCoverImage)
+  // dedupe by _id: the source arrays can contain the same item twice
+  // (e.g. a refetched item whose title changed, or duplicated category itemIds)
+  const seenCoverIds = new Set<string>()
+  coverImageSources = coverImageSources.filter((i) => {
+    if (!i?._id || seenCoverIds.has(i._id)) return false
+    seenCoverIds.add(i._id)
+    return true
+  })
   const numElemsWithCover = coverImageSources.length
   const cardSizeDivisor =
     numElemsWithCover > 15
