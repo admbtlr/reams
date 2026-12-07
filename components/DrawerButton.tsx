@@ -1,5 +1,6 @@
 import React from 'react'
 import {
+    Platform,
   TouchableOpacity,
   View
 } from 'react-native'
@@ -12,9 +13,9 @@ export default function DrawerButton({ isLight, onPress, style = {} }) {
       // position: 'absolute',
       top: -2,
       paddingTop: 10,
-      paddingRight: 10,
-      paddingLeft: 10,
-      marginLeft: -10,
+      paddingRight: Platform.OS === 'ios' ? 0 : 10,
+      paddingLeft: Platform.OS === 'ios' ? 0 : 10,
+      marginLeft: Platform.OS === 'ios' ? 0 : -10,
       zIndex: 10,
       ...style
     }}>
