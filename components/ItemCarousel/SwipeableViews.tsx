@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useContext, useState } from 
 import {
   Animated,
   Dimensions,
+  InteractionManager,
   NativeScrollEvent,
   Platform,
   View,
@@ -82,19 +83,33 @@ const SwipeableViewsReanimated: React.FC<SwipeableViewsReanimatedProps> = (props
 
   // Screen dimensions
   const screenWidth = Dimensions.get('window').width
+  const screenHeight = Dimensions.get('window').height
   const pageWidth = screenWidth
 
   // Onboarding pages: 3 before login, 2 after
   const onboardingPages = sessionContext?.session?.user ? [3, 4] : [0, 1, 2]
 
   // The ScrollView content width is fixed: numItems slots for items,
-  // or one slot per onboarding page. Slots are stable empty Views; only
-  // slots inside the rendered window mount an Item inside.
+  // or one slot per onboarding page. Only the rendered window exists as
+  // (absolutely positioned) slot Views — not one View per item — so the
+  // initial mount is O(window) instead of O(numItems).
   const slotCount = isOnboarding ? onboardingPages.length : numItems
 
-  // Set of slot indices that currently render an Item
-  const renderedSlots = new Set(renderedWindow.map(w => w.slotIndex))
-  const windowBySlot = new Map(renderedWindow.map(w => [w.slotIndex, w.item]))
+  // Lazily expand the mounted Items: the first paint mounts only the
+  // current slot's Item (a single WebView); the rest of the window mounts
+  // once interactions (the navigation transition) have completed.
+  const [windowExpanded, setWindowExpanded] = useState(false)
+  useEffect(() => {
+    if (isOnboarding) {
+      setWindowExpanded(true)
+      return
+    }
+    setWindowExpanded(false)
+    const task = InteractionManager.runAfterInteractions(() => {
+      setWindowExpanded(true)
+    })
+    return () => task.cancel()
+  }, [listResetCount, isOnboarding])
 
   // Prune per-item shared values for items that left the rendered window
   useEffect(() => {
@@ -138,6 +153,8 @@ const SwipeableViewsReanimated: React.FC<SwipeableViewsReanimatedProps> = (props
       setOnboardingSlot(Math.max(0, Math.min(newSlot, onboardingPages.length - 1)))
       return
     }
+    // a swipe means the user is interacting — mount the full window
+    setWindowExpanded(true)
     if (newSlot !== currentSlot) {
       setCurrentSlot(newSlot, dispatch, displayMode)
     }
@@ -202,25 +219,34 @@ const SwipeableViewsReanimated: React.FC<SwipeableViewsReanimatedProps> = (props
       </View>
     ))
   } else {
-    // Full-width virtualized carousel: numItems stable slots, only the
-    // rendered window mounts Items. Slots never move or re-mount.
-    children = Array.from({ length: slotCount }, (_, slotIndex) => {
-      const item = windowBySlot.get(slotIndex)
-      return (
-        <View key={`slot-${slotIndex}`} style={{ width: screenWidth }}>
-          {item && (
-            <ItemComponent
-              key={item._id}
-              _id={item._id}
-              slotIndex={slotIndex}
-              emitter={emitter}
-              onScrollEnd={onScrollEnd}
-              panAnim={panAnimsRef.current[item._id] || new Animated.Value(1)}
-            />
-          )}
-        </View>
-      )
-    })
+    // Full-width virtualized carousel: the content is numItems * pageWidth
+    // wide (contentContainerStyle below) and only the rendered-window slots
+    // are mounted, absolutely positioned at their slot offset. Slot Views
+    // never move or re-mount; only slots inside the window mount an Item,
+    // and until the window is expanded only the current slot does.
+    children = renderedWindow.map(({ slotIndex, item }) => (
+      <View
+        key={`slot-${slotIndex}`}
+        style={{
+          position: 'absolute',
+          left: slotIndex * pageWidth,
+          top: 0,
+          width: pageWidth,
+          height: screenHeight
+        }}
+      >
+        {item && (windowExpanded || slotIndex === currentSlot) && (
+          <ItemComponent
+            key={item._id}
+            _id={item._id}
+            slotIndex={slotIndex}
+            emitter={emitter}
+            onScrollEnd={onScrollEnd}
+            panAnim={panAnimsRef.current[item._id] || new Animated.Value(1)}
+          />
+        )}
+      </View>
+    ))
   }
 
   return (
@@ -228,6 +254,10 @@ const SwipeableViewsReanimated: React.FC<SwipeableViewsReanimatedProps> = (props
       ref={scrollViewRef}
       animatedProps={carouselAnimatedProps}
       bounces={false}
+      contentContainerStyle={{
+        width: slotCount * pageWidth,
+        height: screenHeight
+      }}
       contentInset={{ top: 0, left: 0, bottom: 0, right: 0 }}
       decelerationRate={Platform.OS === 'ios' ? 'fast' : 0.9}
       disableIntervalMomentum={true}
@@ -244,7 +274,7 @@ const SwipeableViewsReanimated: React.FC<SwipeableViewsReanimatedProps> = (props
       style={{
         flex: 1,
         flexDirection: 'row',
-        height: Dimensions.get('window').height,
+        height: screenHeight,
         backgroundColor: hslString('bodyBG')
       }}
     >

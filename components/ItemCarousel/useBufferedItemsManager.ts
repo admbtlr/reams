@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Item, ItemType } from '@/store/items/types'
 import { getItems } from '@/utils/get-item'
@@ -22,8 +22,11 @@ export const useBufferedItemsManager = () => {
   const displayMode = useSelector((state: RootState) => state.itemsMeta.display)
   const dispatch = useDispatch()
 
-  // Single effect - initialization only (or when display mode changes)
-  useEffect(() => {
+  // Single effect - initialization only (or when display mode changes).
+  // useLayoutEffect (not useEffect) so the buffer is filled synchronously
+  // before the first paint: the carousel's initial commit already contains
+  // the current item instead of painting empty and filling in afterwards.
+  useLayoutEffect(() => {
     if (!isManagerInitialized) {
       isManagerInitialized = true
 
