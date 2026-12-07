@@ -18,17 +18,21 @@ const mockReduxItems = Array.from({ length: 20 }, (_, i) => ({
   _id: `item-${i}`,
   url: `https://example.com/${i}`,
   title: `Item ${i}`,
-  feed_id: 'feed1',
+  feed_id: i < 10 ? 'feed1' : 'feed2', // half from feed1, half from feed2
   isDecorated: i % 2 === 0 // every other item is decorated
 }))
 
+const mockState = {
+  itemsUnread: { items: mockReduxItems },
+  itemsSaved: { items: [] },
+  itemsMeta: { display: 'unread' },
+  config: { filter: null },
+  feeds: { feeds: [{ _id: 'feed1', title: 'Feed', url: 'https://example.com' }] }
+}
+
 jest.mock('@/store', () => ({
   store: {
-    getState: () => ({
-      itemsUnread: { items: mockReduxItems },
-      itemsSaved: { items: [] },
-      feeds: { feeds: [{ _id: 'feed1', title: 'Feed', url: 'https://example.com' }] }
-    })
+    getState: () => mockState
   }
 }))
 
@@ -37,6 +41,7 @@ const makeDispatch = () => jest.fn()
 describe('bufferedItemsStore (slot-based)', () => {
   beforeEach(() => {
     useBufferedItemsStore.getState().clearBuffer()
+    mockState.config.filter = null
     jest.clearAllMocks()
   })
 
@@ -141,6 +146,34 @@ describe('bufferedItemsStore (slot-based)', () => {
     expect(state.currentSlot).toBe(0)
     expect(state.listResetCount).toBe(resetCountBefore + 1)
     expect(state.seenItems.every(i => i._id.startsWith('other-'))).toBe(true)
+  })
+
+  test('fetchMoreItems respects the active feed filter (no items from other feeds)', () => {
+    const dispatch = makeDispatch()
+    // Simulate the manager's initial fill with a feed filter active
+    mockState.config.filter = { type: 'feed', _id: 'feed1', title: 'Feed 1' }
+    const feed1Items = mockReduxItems.filter(i => i.feed_id === 'feed1')
+    useBufferedItemsStore.getState().updateFromRedux(feed1Items, [], 'unread', dispatch)
+
+    // Swipe near the end of the buffer so fetchMoreItems kicks in
+    useBufferedItemsStore.getState().setCurrentSlot(3, dispatch, 'unread')
+
+    const state = useBufferedItemsStore.getState()
+    expect(state.seenItems.length).toBeGreaterThan(4) // more were appended
+    // every buffered item must belong to the filtered feed
+    expect(state.seenItems.every(i => i.feed_id === 'feed1')).toBe(true)
+  })
+
+  test('fetchMoreItems respects the active newsletter filter', () => {
+    const dispatch = makeDispatch()
+    mockState.config.filter = { type: 'newsletter', _id: 'feed2', title: 'Newsletter' }
+    const nlItems = mockReduxItems.filter(i => i.feed_id === 'feed2')
+    useBufferedItemsStore.getState().updateFromRedux(nlItems, [], 'unread', dispatch)
+
+    useBufferedItemsStore.getState().setCurrentSlot(2, dispatch, 'unread')
+
+    const state = useBufferedItemsStore.getState()
+    expect(state.seenItems.every(i => i.feed_id === 'feed2')).toBe(true)
   })
 
   test('clearBuffer empties seenItems, resets slot, bumps listResetCount', () => {

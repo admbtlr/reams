@@ -5,6 +5,7 @@ import { Feed } from '@/store/feeds/types'
 import { BUFFER_LENGTH, RENDER_WINDOW } from './constants'
 import { getItemsSync } from '@/storage'
 import { store } from '@/store'
+import { getItems } from '@/utils/get-item'
 
 export interface RenderedSlot {
   slotIndex: number
@@ -247,7 +248,9 @@ export const useBufferedItemsStore = create<BufferedItemsStore>()(
       if (!store) return false
       const { seenItems } = get()
       const reduxState = store.getState()
-      const items = reduxState[displayMode === 'unread' ? 'itemsUnread' : 'itemsSaved'].items
+      // Apply the active filter (feed / newsletter / category / search) so
+      // items from other feeds are never appended to the carousel
+      const items = getItems(reduxState, displayMode)
       const feeds = reduxState.feeds.feeds
       const usedIds = seenItems.map(i => i._id)
 
