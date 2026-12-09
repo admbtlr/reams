@@ -1433,6 +1433,10 @@ body .itemArticle.dropCapIsMonochrome > p:not(.short-para):first-of-type:first-l
   order: 1;
 }
 
+.itemArticle > img[src*="p.gif"] {
+  display: none;
+}
+
 html.onboarding {
   --logo1: hsl(186, 40%, 50%);
   --logo2: hsl(360, 70%, 60%);

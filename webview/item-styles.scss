@@ -1745,5 +1745,8 @@ body .itemArticle.dropCapIsMonochrome > p:not(.short-para):first-of-type:first-l
       order: 1;
     }
   }
+}
 
+.itemArticle > img[src*="p.gif"] {
+  display: none;
 }
