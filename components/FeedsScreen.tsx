@@ -157,6 +157,15 @@ function FeedsScreen({ route }) {
   const isLoggedIn = useSelector((state: RootState) => state.user.userId !== '')
   const store = useStore<RootState>()
   useEffect(() => {
+    // Onboarding takes precedence over the login modal: the pre-login
+    // onboarding pages (including the embedded login on page 3) are shown
+    // in the Items carousel, so route there first while isOnboarding is true
+    if (isOnboarding) {
+      // defer slightly: navigating synchronously in the mount effect of the
+      // initial screen gets dropped while the nested native stack is mounting
+      const t = setTimeout(() => navigation.navigate('Items'), 500)
+      return () => clearTimeout(t)
+    }
     if (!isLoggedIn) {
       console.log('User is not logged in')
       // Re-check login state when the timer fires (magic-link login may
@@ -168,10 +177,6 @@ function FeedsScreen({ route }) {
         }
       }, 1000)
       return () => clearTimeout(timer)
-      // } else if (isOnboarding) {
-      //   redirectToItems(true, true)
-    } else if (isOnboarding) {
-      navigation.navigate('Items')
     }
   }, [isLoggedIn, isOnboarding])
 

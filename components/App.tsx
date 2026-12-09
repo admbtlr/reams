@@ -81,6 +81,7 @@ const App = (): JSX.Element => {
     })
   }, [])
   const isLoggedIn = useSelector((state: RootState) => state.user.userId !== '')
+  const isOnboarding = useSelector((state: RootState) => state.config.isOnboarding)
 
   if (Platform.OS === 'web') {
     return (
@@ -216,7 +217,9 @@ const App = (): JSX.Element => {
     const FeedStack = createNativeStackNavigator()
     return () => (
       <FeedStack.Navigator
-        initialRouteName={isSaved ? 'Library' : 'Feed'}
+        // while onboarding, start directly on the Items carousel (which
+        // renders the onboarding pages) instead of the Feeds screen
+        initialRouteName={isOnboarding ? 'Items' : isSaved ? 'Library' : 'Feed'}
         screenOptions={{
           gestureEnabled: false,
         }}

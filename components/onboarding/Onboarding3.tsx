@@ -16,15 +16,16 @@ const Onboarding3 = ({ index }: { index: number }) => {
 
   return (
     <OnboardingPage index={index}>
-      <Login 
+      <Login
         backgroundColor='transparent'
         cta='Ready to get started?'
         focusCondition={onboardingIndex === index}
         hideHeader={true}
-        inputRef={inputRef} 
+        inputRef={inputRef}
         textColor={'white'}
         inputColor={'white'}
         marginTop={50}
+        showResend={true}
       />
     </OnboardingPage>
   )
