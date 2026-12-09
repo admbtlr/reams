@@ -38,22 +38,22 @@ const MigrationProvider = ({ children }: { children: ReactNode }): JSX.Element =
   // const session = useSession()
   const version = useSelector((state: RootState) => state.config.migrationVersion)
   // const store = useSelector((state: RootState) => state)
-  const [isMigrating, setIsMigrating] = React.useState(true)
+  // new install (version === undefined) has no data to migrate, so slice would
+  // wrongly return every migration — treat it as "nothing to do"
+  const todo = version === undefined ? [] : migrations.slice(version)
+  const [isMigrating, setIsMigrating] = React.useState(todo.length > 0)
   const { height, width } = Dimensions.get('window')
 
   useEffect(() => {
     console.log('migration provider useEffect version: ', version)
-    // new install, no need to migrate anything
-    if (version === undefined) {
-      dispatch({ type: SET_MIGRATION_VERSION, version: CURRENT_VERSION })
-    }
-    const todo = migrations.slice(version)
     const doMigrations = async () => {
       for (const migration of todo) {
         await migration(store.getState())
       }
       setIsMigrating(false)
-      dispatch({ type: SET_MIGRATION_VERSION, version: CURRENT_VERSION })
+      if (version !== CURRENT_VERSION) {
+        dispatch({ type: SET_MIGRATION_VERSION, version: CURRENT_VERSION })
+      }
     }
     doMigrations()
   }, [])

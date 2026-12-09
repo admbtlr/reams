@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import {
   Animated,
@@ -13,82 +13,77 @@ import * as SplashScreen from 'expo-splash-screen'
 import { hslString } from '../utils/colors'
 import { isFirstLaunch } from '../utils'
 import { fontSizeMultiplier } from '../utils/dimensions'
+import log from '../utils/log'
+
+// same offscreen distance as the Message component
+const offscreenDistance = 130
 
 export default function Splash() {
   const { height, width } = Dimensions.get('window')
-  const rizzleAnim = new Animated.Value(0)
-  const scaleAnim = new Animated.Value(1)
-  const fadeAnim = new Animated.Value(0)
+  // Animated.Values must live in refs — recreating them on every render
+  // resets them to their initial values and replays the animations
+  const rizzleAnim = useRef(new Animated.Value(offscreenDistance)).current
+  const scaleAnim = useRef(new Animated.Value(1)).current
 
   const [isVisible, setVisible] = useState(true)
-  const [hasAnimated, setAnimated] = useState(false)
   const [hasFaded, setFaded] = useState(false)
 
   const hasRehydrated = useSelector(state => {
     return state._persist !== null
   })
 
-  const hideWhenReady = async () => {
-    try {
-      const isFirst = await isFirstLaunch()
-      if (!isFirst || hasRehydrated) {
-        setVisible(false)
-      }
-    } catch (e) {
-      log('hideWhenReady', e)
-    }
-  }
-
-  let isSubscribed = true
-
+  // slide the "Reams" text up once, on mount — same animation as Message
   useEffect(() => {
-    if (hasAnimated) {
-      Animated.timing(
+    const slide = Animated.timing(
+      rizzleAnim,
+      {
+        toValue: 0,
+        duration: 200,
+        easing: Easing.out(Easing.quad),
+        useNativeDriver: true
+      }
+    )
+    slide.start()
+    return () => {
+      slide.stop()
+    }
+  }, [])
+
+  // hide the splash once the app is ready: not a first launch, or the store
+  // has rehydrated
+  useEffect(() => {
+    const hideWhenReady = async () => {
+      try {
+        const isFirst = await isFirstLaunch()
+        if (!isFirst || hasRehydrated) {
+          setVisible(false)
+        }
+      } catch (e) {
+        log('hideWhenReady', e)
+      }
+    }
+    hideWhenReady()
+  }, [hasRehydrated])
+
+  // zoom + fade out when hidden, then unmount
+  useEffect(() => {
+    if (!isVisible && !hasFaded) {
+      const zoom = Animated.timing(
         scaleAnim,
         {
           toValue: 20,
           duration: 500,
           useNativeDriver: true
         }
-      ).start(() => {
-        if (isSubscribed) {
-          setFaded(true)
-        }
+      )
+      zoom.start(() => {
+        setFaded(true)
       })
+      return () => {
+        zoom.stop()
+      }
     }
-    return () => {
-      isSubscribed = false
-    }
-  }, [isVisible])
-
-  useEffect(() => {
-    hasFaded || Animated.timing(
-      rizzleAnim,
-      {
-        toValue: -height * 0.333,
-        duration: 200,
-        easing: Easing.out(Easing.quad),
-        useNativeDriver: true
-      }).start(() => {
-        if (isSubscribed && !isVisible && !hasFaded) {
-          Animated.timing(
-            scaleAnim,
-            {
-              toValue: 20,
-              duration: 500,
-              useNativeDriver: true
-            }
-          ).start(() => {
-            setFaded(true)
-          })
-        }
-      })
-    return () => {
-      isSubscribed = false
-    }
-  })
-
-  hideWhenReady()
+  }, [isVisible, hasFaded])
 
   return hasFaded ? null :
     <Animated.View
@@ -129,7 +124,7 @@ export default function Splash() {
       />
       <Animated.View style={{
         position: 'absolute',
-        bottom: -height * 0.25,
+        bottom: 90,
         // left: width * 0.333,
         zIndex: 10,
         transform: [{
