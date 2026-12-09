@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { TOGGLE_ONBOARDING } from '../../store/config/types'
 import { ActionSheetIOS, Animated, Easing, Image, Linking, Pressable, Text, View } from 'react-native'
@@ -19,8 +19,8 @@ const Onboarding5 = ({ index }: { index: number }) => {
   const [isShareSheetClosed, setIsShareSheetClosed] = useState(false)
   const onboardingIndex = useSelector((state: RootState) => state.config.onboardingIndex)
   const endOnboarding = () => dispatch({ type: TOGGLE_ONBOARDING, isOnboarding: false })
-  const anim = new Animated.Value(0)
-  const mainAnim = new Animated.Value(0)
+  const anim = useRef(new Animated.Value(0)).current
+  const mainAnim = useRef(new Animated.Value(0)).current
 
   useEffect(() => {
     setIsVisible(onboardingIndex === index)
@@ -42,7 +42,13 @@ const Onboarding5 = ({ index }: { index: number }) => {
 
   const endOnboardingAndResetNav = () => {
     endOnboarding()
-    navigation.goBack()
+    // Items may be the stack's initial route (onboarding-aware
+    // initialRouteName), in which case there is nothing to go back to
+    if (navigation.canGoBack()) {
+      navigation.goBack()
+    } else {
+      navigation.reset({ index: 0, routes: [{ name: 'Feed' }] })
+    }
   }
 
   const openShareSheet = () => {

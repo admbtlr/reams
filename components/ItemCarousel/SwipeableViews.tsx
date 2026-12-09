@@ -28,6 +28,7 @@ import { useBufferedItemsManager } from './useBufferedItemsManager'
 import { useNavigation } from '@react-navigation/native'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '@/store/reducers'
+import { UPDATE_ONBOARDING_INDEX } from '@/store/config/types'
 import { getItems } from '@/utils/get-item'
 
 interface SwipeableViewsReanimatedProps {
@@ -88,6 +89,26 @@ const SwipeableViewsReanimated: React.FC<SwipeableViewsReanimatedProps> = (props
 
   // Onboarding pages: 3 before login, 2 after
   const onboardingPages = sessionContext?.session?.user ? [3, 4] : [0, 1, 2]
+  const sessionUser = sessionContext?.session?.user
+
+  // Keep config.onboardingIndex in sync with the visible onboarding page —
+  // Onboarding2/3/5 gate their animations and input focus on it
+  useEffect(() => {
+    if (isOnboarding) {
+      const slot = Math.min(onboardingSlot, onboardingPages.length - 1)
+      dispatch({ type: UPDATE_ONBOARDING_INDEX, index: onboardingPages[slot] })
+    }
+  }, [isOnboarding, onboardingSlot, sessionUser])
+
+  // Login during onboarding switches the page list ([0,1,2] -> [3,4]), which
+  // shrinks the carousel — reset to the first page, otherwise the scroll
+  // offset stays past the end of the content and shows a blank slot
+  useEffect(() => {
+    if (!isOnboarding) return
+    setOnboardingSlot(0)
+    scrollViewRef.current?.scrollTo({ x: 0, y: 0, animated: false })
+    horizontalScroll.value = 0
+  }, [sessionUser])
 
   // The ScrollView content width is fixed: numItems slots for items,
   // or one slot per onboarding page. Only the rendered window exists as

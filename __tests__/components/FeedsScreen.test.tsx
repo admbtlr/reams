@@ -1,5 +1,5 @@
 import React from 'react'
-import { fireEvent, waitFor } from '@testing-library/react-native'
+import { act, fireEvent, waitFor } from '@testing-library/react-native'
 import { render } from '../test-utils-helpers'
 import FeedsScreen from '@/components/FeedsScreen'
 import { ItemType } from '@/store/items/types'
@@ -71,6 +71,14 @@ const TestNavigator = () => {
           name="FeedsScreen"
           component={FeedsScreen}
           initialParams={{ navigation: mockNavigation }}
+        />
+        <Stack.Screen
+          name="Items"
+          component={() => <View testID="items-screen" />}
+        />
+        <Stack.Screen
+          name="Login"
+          component={() => <View testID="login-screen" />}
         />
         <Stack.Screen
           name="ModalWithGesture"
@@ -225,6 +233,52 @@ describe('FeedsScreen Component', () => {
     // Check newsletter items are rendered
     expect(queryByTestId('feed-newsletter-1')).toBeTruthy()
     expect(queryByTestId('feed-newsletter-2')).toBeTruthy()
+  })
+
+  // Onboarding routing: onboarding takes precedence over the login modal,
+  // so a fresh (logged-out) install lands on the Items carousel (onboarding
+  // pages), not the standalone Login screen
+  it('navigates to Items instead of Login when onboarding and logged out', () => {
+    const state = {
+      ...createMockState(true),
+      config: { orientation: 'portrait', isOnboarding: true },
+      user: { userId: '', backends: [] }
+    }
+    const { queryByTestId } = render(
+      <ModalContext.Provider value={mockModalContext}>
+        <TestNavigator />
+      </ModalContext.Provider>,
+      { preloadedState: state }
+    )
+
+    // the redirect is deferred (500ms) so the navigator is ready
+    act(() => {
+      jest.advanceTimersByTime(2000)
+    })
+    expect(queryByTestId('items-screen')).toBeTruthy()
+    expect(queryByTestId('login-screen')).toBeFalsy()
+  })
+
+  // When NOT onboarding and logged out, the Login modal is shown after a delay
+  it('navigates to Login after a delay when not onboarding and logged out', () => {
+    const state = {
+      ...createMockState(true),
+      config: { orientation: 'portrait', isOnboarding: false },
+      user: { userId: '', backends: [] }
+    }
+    const { queryByTestId } = render(
+      <ModalContext.Provider value={mockModalContext}>
+        <TestNavigator />
+      </ModalContext.Provider>,
+      { preloadedState: state }
+    )
+
+    expect(queryByTestId('login-screen')).toBeFalsy()
+    act(() => {
+      jest.advanceTimersByTime(1500)
+    })
+    expect(queryByTestId('login-screen')).toBeTruthy()
+    expect(queryByTestId('items-screen')).toBeFalsy()
   })
 
   // Test for empty state when no feeds exist

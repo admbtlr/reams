@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Text, View } from 'react-native'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store/reducers'
@@ -9,8 +9,8 @@ import OnboardingPage from './OnboardingPage'
 import Figures from './Figures'
 
 const Onboarding2 = ({ index }: { index: number}) => {
-  const mainAnim = new Animated.Value(0)
-  const loopAnim = new Animated.Value(0)
+  const mainAnim = useRef(new Animated.Value(0)).current
+  const loopAnim = useRef(new Animated.Value(0)).current
   const onboardingIndex = useSelector((state: RootState) => state.config.onboardingIndex)
   const [isVisible, setIsVisible] = useState(onboardingIndex === index)
   useEffect(() => {

@@ -5,7 +5,9 @@ import { fontSizeMultiplier, getMargin } from '../../utils/dimensions'
 import Figures from './Figures'
 
 const Onboarding1 = ({index, navigation}: { index: number, navigation: any }) => {
-  const mainAnim = new Animated.Value(0)
+  // hold the animated value in a ref — creating it in the render body would
+  // reset it to 0 on every re-render and the intro animation would never show
+  const mainAnim = useRef(new Animated.Value(0)).current
 
   useEffect(() => {
     Animated.timing(mainAnim, {
