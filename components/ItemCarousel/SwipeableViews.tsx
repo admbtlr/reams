@@ -87,8 +87,8 @@ const SwipeableViewsReanimated: React.FC<SwipeableViewsReanimatedProps> = (props
   const screenHeight = Dimensions.get('window').height
   const pageWidth = screenWidth
 
-  // Onboarding pages: 3 before login, 2 after
-  const onboardingPages = sessionContext?.session?.user ? [3, 4] : [0, 1, 2]
+  // Onboarding pages: 3 before login, 3 after
+  const onboardingPages = sessionContext?.session?.user ? [3, 4, 5] : [0, 1, 2]
   const sessionUser = sessionContext?.session?.user
 
   // Keep config.onboardingIndex in sync with the visible onboarding page —

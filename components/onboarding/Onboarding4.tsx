@@ -49,7 +49,7 @@ const Onboarding4 = ({ index }: { index: number }) => {
         <Animated.View style={{
           marginBottom: 24 * fontSizeMultiplier(),
           opacity: mainAnim.interpolate({
-            inputRange: [0, 0.07, 0.1, 1],
+            inputRange: [0, 0.05, 0.08, 1],
             outputRange: [0, 0, 1, 1]
           }),
         }}>
@@ -79,16 +79,7 @@ const Onboarding4 = ({ index }: { index: number }) => {
             inputRange: [0, 0.5, 0.53, 1],
             outputRange: [0, 0, 1, 1]
           }),
-        }}>You can also save articles to your library from Safari (or 3rd party apps) with the <Text style={textBoldStyle}>Reams share extension</Text>.</Animated.Text> 
-        <Animated.Text style={{
-          ...textStyle,
-          textAlign: 'left',
-          marginBottom: 24 * fontSizeMultiplier(),
-          opacity: mainAnim.interpolate({
-            inputRange: [0, 0.8, 0.83, 1],
-            outputRange: [0, 0, 1, 1]
-          }),
-        }}>(Extensions for desktop browsers will be available very soon!)</Animated.Text> 
+        }}>You can check whether a website provides an RSS feed – or save an article directly to the library – by using the <Text style={textBoldStyle}>Reams share extension</Text> in your browser.</Animated.Text>
       </View>
       <Animated.Text style={{
         fontFamily: 'IBMPlexSans-Italic',
