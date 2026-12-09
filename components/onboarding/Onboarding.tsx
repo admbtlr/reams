@@ -5,6 +5,7 @@ import { fontSizeMultiplier } from '../../utils/dimensions'
 import type { RootState } from '../../store/reducers'
 import Onboarding3 from './Onboarding3'
 import Onboarding5 from './Onboarding5'
+import Onboarding6 from './Onboarding6'
 import Onboarding1 from './Onboarding1'
 import Onboarding2 from './Onboarding2'
 import Onboarding4 from './Onboarding4'
@@ -51,6 +52,8 @@ export default function Onboarding ({index, navigation, isVisible}: {index: numb
     return <Onboarding4 index={index} />
   } else if (index === 4) {
     return <Onboarding5 index={index} navigation={navigation} />
+  } else if (index === 5) {
+    return <Onboarding6 index={index} navigation={navigation} />
   } else {
     return null
   }

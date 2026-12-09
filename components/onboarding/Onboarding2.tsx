@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { Animated, Easing, Text, View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Animated, Text, View } from 'react-native'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../store/reducers'
 import { textBoldStyle, textLargeStyle, textStyle } from './Onboarding'
@@ -8,9 +8,12 @@ import { hslString } from '../../utils/colors'
 import OnboardingPage from './OnboardingPage'
 import Figures from './Figures'
 
+const verbs = ['read', 'save', 'tag', 'annotate', 'share', 'highlight']
+
 const Onboarding2 = ({ index }: { index: number}) => {
-  const mainAnim = new Animated.Value(0)
-  const loopAnim = new Animated.Value(0)
+  const mainAnim = useRef(new Animated.Value(0)).current
+  const verbAnim = useRef(new Animated.Value(1)).current
+  const [verbIndex, setVerbIndex] = useState(0)
   const onboardingIndex = useSelector((state: RootState) => state.config.onboardingIndex)
   const [isVisible, setIsVisible] = useState(onboardingIndex === index)
   useEffect(() => {
@@ -18,23 +21,37 @@ const Onboarding2 = ({ index }: { index: number}) => {
   }, [onboardingIndex])
 
   useEffect(() => {
-    console.log('onboarding2 effect', isVisible)
     if (isVisible) {
-      Animated.parallel([
       Animated.timing(mainAnim, {
         toValue: 1,
         duration: 15000,
         delay: 0,
         useNativeDriver: true
-      }),
-      Animated.loop(Animated.timing(loopAnim, {
-        toValue: 1.2,
-        duration: 10000,
-        delay: 0,
-        easing: Easing.linear,
-        useNativeDriver: true
-      }))
-    ]).start()
+      }).start()
+    }
+  }, [isVisible])
+
+  // Cycle the verb in "And of course you can ___ each article" with a plain
+  // JS timer: fade out, swap, fade in. (An Animated.loop + interpolate was
+  // used before, but loop restarts made the sequence jump around.)
+  useEffect(() => {
+    if (!isVisible) return
+    let cancelled = false
+    let timeout: ReturnType<typeof setTimeout>
+    const cycle = () => {
+      Animated.timing(verbAnim, { toValue: 0, duration: 300, useNativeDriver: true }).start(() => {
+        if (cancelled) return
+        setVerbIndex((i) => (i + 1) % verbs.length)
+        Animated.timing(verbAnim, { toValue: 1, duration: 300, useNativeDriver: true }).start(() => {
+          if (cancelled) return
+          timeout = setTimeout(cycle, 1200)
+        })
+      })
+    }
+    timeout = setTimeout(cycle, 1500)
+    return () => {
+      cancelled = true
+      clearTimeout(timeout)
     }
   }, [isVisible])
 
@@ -45,7 +62,7 @@ const Onboarding2 = ({ index }: { index: number}) => {
     color: hslString('logo3'),
     position: 'absolute',
     right: 0,
-    // top: 1,
+    top: 1,
     // textAlign: 'center',
   }
 
@@ -72,7 +89,7 @@ const Onboarding2 = ({ index }: { index: number}) => {
             outputRange: [0, 0, 1, 1]
           }),
         }}>All you have to do is <Text style={textBoldStyle}>swipe</Text> between the articles, like <Text style={textBoldStyle}>flipping the pages of a magazine</Text>.</Animated.Text>
-        <Animated.View style={{ 
+        <Animated.View style={{
           // marginTop: 48,
           opacity: mainAnim.interpolate({
             inputRange: [0, 0.4, 0.45, 1],
@@ -90,44 +107,12 @@ const Onboarding2 = ({ index }: { index: number}) => {
             <View style={{ flex: 1 }}>
             <Animated.Text style={{
               ...textLargeAbsoluteStyle,
-              opacity: loopAnim.interpolate({
-                inputRange: [0, 0.15, 0.2, 0.35, 0.4, 0.55, 0.6, 0.75, 0.8, 0.95, 1, 1.15, 1.2],
-                outputRange: [1, 1,    0,   0,    0,   0,    0,   0,    0,   0,   0,  0,    1]
-              })}}>read </Animated.Text>
-            <Animated.Text style={{
-              ...textLargeAbsoluteStyle,
-              opacity: loopAnim.interpolate({
-                inputRange: [0, 0.15, 0.2, 0.35, 0.4, 0.55, 0.6, 0.75, 0.8, 0.95, 1, 1.15, 1.2],
-                outputRange: [0, 0,    1,   1,    0,   0,    0,   0,    0,   0,   0,  0,    0]
-              })}}>save</Animated.Text>
-            <Animated.Text style={{
-              ...textLargeAbsoluteStyle,
-              opacity: loopAnim.interpolate({
-                inputRange: [0, 0.15, 0.2, 0.35, 0.4, 0.55, 0.6, 0.75, 0.8, 0.95, 1, 1.15, 1.2],
-                outputRange: [0, 0,    0,   0,    1,   1,    0,   0,    0,   0,   0,  0,    0]
-              })}}>tag</Animated.Text>
-            <Animated.Text style={{
-              ...textLargeAbsoluteStyle,
-              opacity: loopAnim.interpolate({
-                inputRange: [0, 0.15, 0.2, 0.35, 0.4, 0.55, 0.6, 0.75, 0.8, 0.95, 1, 1.15, 1.2],
-                outputRange: [0, 0,    0,   0,    0,   0,    1,   1,    0,   0,   0,  0,    0]
-              })}}>annotate</Animated.Text>
-            <Animated.Text style={{
-              ...textLargeAbsoluteStyle,
-              opacity: loopAnim.interpolate({
-                inputRange: [0, 0.15, 0.2, 0.35, 0.4, 0.55, 0.6, 0.75, 0.8, 0.95, 1, 1.15, 1.2],
-                outputRange: [0, 0,    0,   0,    0,   0,    0,   0,    1,   1,   0,  0,    0]
-              })}}>share</Animated.Text>
-            <Animated.Text style={{
-              ...textLargeAbsoluteStyle,
-              opacity: loopAnim.interpolate({
-                inputRange: [0, 0.15, 0.2, 0.35, 0.4, 0.55, 0.6, 0.75, 0.8, 0.95, 1, 1.15, 1.2],
-                outputRange: [0, 0,    0,   0,    0,   0,    0,   0,    0,   0,   1,  1,    0]
-              })}}>highlight</Animated.Text>
+              opacity: verbAnim
+            }}>{verbs[verbIndex]} </Animated.Text>
             </View>
             <View style={{ flex: 0 }}>
               <Text style={textLargeStyle}> each article.</Text>
-            </View>            
+            </View>
           </View>
         </Animated.View>
       </View>

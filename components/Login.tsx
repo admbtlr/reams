@@ -6,6 +6,7 @@ import {
   KeyboardAvoidingView,
   PixelRatio,
   Platform,
+  Pressable,
   Text,
   TextInput,
   View,
@@ -24,6 +25,7 @@ import appleAuth, {
   AppleButton,
 } from '@invertase/react-native-apple-authentication'
 import TextButton from './TextButton'
+import AnimatedEllipsis from './AnimatedEllipsis'
 import { hslString } from '../utils/colors'
 import log from '../utils/log'
 import type { RootState } from '../store/reducers'
@@ -38,6 +40,7 @@ const Login = ({
   marginTop,
   backgroundColor,
   focusCondition,
+  showResend,
 }: {
   inputRef: React.RefObject<TextInput>
   cta: string
@@ -47,6 +50,7 @@ const Login = ({
   marginTop: number | undefined
   backgroundColor: string | undefined
   focusCondition: boolean | undefined
+  showResend?: boolean
 }) => {
   const navigation = useNavigation()
   const isLoggedIn = useSelector((state: RootState) => state.user.userId !== '')
@@ -145,7 +149,7 @@ const Login = ({
     }
   }
 
-  const inlineMessage = message || (isSubmitting ? 'Sending...' : null)
+  const inlineMessage = message || (isSubmitting ? 'Sending' : null)
 
   const orSeparator = (
     <View
@@ -264,16 +268,72 @@ const Login = ({
         }}
       />
       {!!inlineMessage && !session.error ? (
-        <Text
-          style={{
-            ...textInfoBoldStyle(textColor),
-            fontSize: 18 * fontSizeMultiplier(),
-            textAlign: 'center',
-            marginVertical: 4 * fontSizeMultiplier(),
-          }}
-        >
-          {inlineMessage}
-        </Text>
+        <>
+          {isSubmitting && !message ? (
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginVertical: 4 * fontSizeMultiplier(),
+              }}
+            >
+              {/* no margins here — textInfoBoldStyle adds 20px L/R margins,
+                  which would spread the ellipsis dots far apart */}
+              <Text
+                style={{
+                  color: textColor,
+                  fontFamily: 'IBMPlexSans-Bold',
+                  fontSize: 18 * fontSizeMultiplier(),
+                }}
+              >
+                Sending
+              </Text>
+              <AnimatedEllipsis
+                style={{
+                  color: textColor,
+                  fontFamily: 'IBMPlexSans-Bold',
+                  fontSize: 18 * fontSizeMultiplier(),
+                }}
+              />
+            </View>
+          ) : (
+            <Text
+              style={{
+                ...textInfoBoldStyle(textColor),
+                fontSize: 18 * fontSizeMultiplier(),
+                textAlign: 'center',
+                marginVertical: 4 * fontSizeMultiplier(),
+              }}
+            >
+              {inlineMessage}
+            </Text>
+          )}
+          {!!message && !session.error && showResend ? (
+            <Pressable
+              disabled={isSubmitting}
+              onPress={() => {
+                Keyboard.dismiss()
+                setIsSubmitting(true)
+                sendMagicLink(email)
+              }}
+              style={{
+                alignSelf: 'center',
+                marginTop: 8 * fontSizeMultiplier(),
+                opacity: isSubmitting ? 0.5 : 1,
+              }}
+            >
+              <Text
+                style={{
+                  ...textInfoStyle(textColor),
+                  textDecorationLine: 'underline',
+                }}
+              >
+                Resend
+              </Text>
+            </Pressable>
+          ) : null}
+        </>
       ) : (
         <TextButton
           isDisabled={!isEmailValid || isSubmitting}
